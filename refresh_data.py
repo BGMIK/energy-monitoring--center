@@ -3,6 +3,7 @@
 import json, math, re, time, os, shutil, subprocess, tempfile, html
 from datetime import datetime, timezone
 from urllib.request import Request, urlopen
+from html.parser import HTMLParser
 
 BASE = "https://raw.githubusercontent.com/yyoncho/eso-dashboard/data/data/"
 URLS = {
@@ -335,16 +336,82 @@ def run():
         raise RuntimeError("Официален IBEX API достъп не е конфигуриран. Не публикуваме заместителна цена от Energy-Charts.")
     def npp():
         page=get(URLS["npp"])
-        txt=re.sub(r"<script\b.*?</script>|<style\b.*?</style>"," ",page,flags=re.I|re.S)
-        txt=re.sub(r"<[^>]+>"," ",txt);txt=re.sub(r"\s+"," ",txt)
+        txt=re.sub(r"<script\\b.*?</script>|<style\\b.*?</style>"," ",page,flags=re.I|re.S)
+        txt=re.sub(r"<[^>]+>"," ",txt);txt=re.sub(r"\\s+"," ",txt)
         for n in (5,6):
-            m=re.search(r"Блок\s*"+str(n)+r"\s+([0-9][0-9\s.,]*)\s*MW",txt,re.I)
+            m=re.search(r"Блок\\s*"+str(n)+r"\\s+([0-9][0-9\\s.,]*)\\s*MW",txt,re.I)
             if m:
                 x=number(m.group(1))
                 if x is not None:result["values"]["block"+str(n)]=x
         if "block5" not in result["values"] and "block6" not in result["values"]:
             raise RuntimeError("Unit 5/6 output not found in official page")
-    for name,fn in [("eso_generation",generation),("eso_flows",flows),("eso_load",load),("frequency",frequency),("ibex",ibex),("co2_eua",co2),("kozloduy",npp)]:
+
+    class TPP2TableParser(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.rows=[];self.row=None;self.cell=None
+        def handle_starttag(self,tag,attrs):
+            tag=tag.lower()
+            if tag=="tr":self.row=[]
+            elif tag in ("td","th") and self.row is not None:self.cell=[]
+        def handle_data(self,data):
+            if self.cell is not None:self.cell.append(data)
+        def handle_endtag(self,tag):
+            tag=tag.lower()
+            if tag in ("td","th") and self.cell is not None:
+                self.row.append(" ".join(" ".join(self.cell).split()));self.cell=None
+            elif tag=="tr" and self.row is not None:
+                if self.row:self.rows.append(self.row)
+                self.row=None
+
+    def tpp2():
+        """Collect the eight official Maritsa East 2 unit outputs; never infer missing values."""
+        dom=browser_dump("https://www.tpp2.com/realtimedataouter.php?lang=bg",wait_ms=5500)
+        parser=TPP2TableParser();parser.feed(dom)
+        data={f"block{i}":None for i in range(1,9)}
+        for row in parser.rows:
+            joined=" ".join(row)
+            for i in range(1,9):
+                patterns=(rf"(?:енергоблок|блок|бл\\.?|тг)\\s*0?{i}(?!\\d)",rf"\\b0?{i}\\s*(?:блок|енергоблок)\\b")
+                if any(re.search(pattern,joined,re.I) for pattern in patterns):
+                    nums=[]
+                    for cell in row:
+                        for token in re.findall(r"(?<![\\w])\\d{1,4}(?:[.,]\\d+)?",cell):
+                            x=number(token)
+                            if x is not None and 0<=x<=300:nums.append(x)
+                    if nums:data[f"block{i}"]=nums[-1]
+        if sum(x is not None for x in data.values())<8:
+            candidates=sorted(parser.rows,key=lambda row:0 if "nel" in " ".join(row).lower() else 1)
+            for row in candidates:
+                label=" ".join(row).lower()
+                if "mw" not in label and "мвт" not in label:continue
+                nums=[]
+                for cell in row:
+                    for token in re.findall(r"(?<![\\w])\\d{1,4}(?:[.,]\\d+)?",cell):
+                        x=number(token)
+                        if x is not None and 0<=x<=300:nums.append(x)
+                if len(nums)>=8:
+                    for i,x in enumerate(nums[-8:],1):data[f"block{i}"]=x
+                    break
+        page_text=re.sub(r"<script\\b.*?</script>|<style\\b.*?</style>"," ",dom,flags=re.I|re.S)
+        page_text=html.unescape(re.sub(r"<[^>]+>"," ",page_text))
+        page_text=re.sub(r"\\s+"," ",page_text)
+        for i in range(1,9):
+            if data[f"block{i}"] is not None:continue
+            patterns=(rf"(?:Енергоблок|Блок|Бл\\.?|ТГ)\\s*0?{i}\\D{{0,90}}?([0-9][0-9\\s.,]*)\\s*(?:MW|МВт)",rf"(?:MW|МВт)\\D{{0,40}}?(?:Енергоблок|Блок|Бл\\.?|ТГ)\\s*0?{i}\\D{{0,30}}?([0-9][0-9\\s.,]*)")
+            for pattern in patterns:
+                match=re.search(pattern,page_text,re.I)
+                if match:
+                    x=number(match.group(1))
+                    if x is not None and 0<=x<=300:data[f"block{i}"]=x;break
+        if not any(x is not None for x in data.values()):
+            raise RuntimeError("Не са открити стойности за блоковете в страницата на ТЕЦ 2")
+        data["complete"]=all(data[f"block{i}"] is not None for i in range(1,9))
+        data["total_mw"]=sum(data[f"block{i}"] or 0 for i in range(1,9))
+        data["received_at"]=datetime.now().astimezone().strftime("%H:%M:%S")
+        data["source"]="TPP2 official live page"
+        result["tpp2"]=data
+    for name,fn in [("eso_generation",generation),("eso_flows",flows),("eso_load",load),("frequency",frequency),("ibex",ibex),("co2_eua",co2),("kozloduy",npp),("tpp2",tpp2)]:
         source(name,fn)
     result["sources"]["eso_generation"]["provider"]="ЕСО оперативна страница Chromium; резервен ЕСО API / валидирано огледало"
     result["sources"]["eso_flows"]["provider"]="ЕСО SCADA API; Chromium hard-refresh fallback; валидирано огледало"
@@ -353,6 +420,7 @@ def run():
     result["sources"]["ibex"]["provider"]="БНЕБ/IBEX — няма конфигуриран официален API достъп"
     result["sources"]["co2_eua"]["provider"]="Trading Economics · EU Carbon Permits · дневна котировка CFD, EUR/tCO₂"
     result["sources"]["kozloduy"]["provider"]="Официален сайт на АЕЦ Козлодуй"
+    result["sources"]["tpp2"]["provider"]="Официална страница за моментно производство на ТЕЦ Марица изток 2"
     # Engineering sanity gate: the browser table may expose both percentage and MW
     # columns. Never publish percentage figures as MW when the aggregate is implausibly
     # small relative to the independently measured system load.
