@@ -1,0 +1,42 @@
+name: MIK-HUB validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "app.js"
+      - "refresh_data.py"
+      - "index.html"
+      - "style.css"
+      - ".github/workflows/validate-mik-hub.yml"
+  push:
+    branches: [main]
+    paths:
+      - "app.js"
+      - "refresh_data.py"
+      - "index.html"
+      - "style.css"
+      - ".github/workflows/validate-mik-hub.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    name: Validate Python and JavaScript syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate live-data collector
+        run: python -m py_compile refresh_data.py
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate dashboard JavaScript
+        run: node --check app.js

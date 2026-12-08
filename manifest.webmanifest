@@ -1,15 +1,15 @@
 {
   "id": "./",
-  "name": "MILCHO ENERGY HUB",
-  "short_name": "MILCHO HUB",
-  "description": "Енергиен мониторинг, новини, метеорология и камери.",
+  "name": "MIK-HUB — ESO / Bulgaria",
+  "short_name": "MIK-HUB",
+  "description": "MIK-HUB — SCADA monitoring for the Bulgarian power system.",
   "lang": "bg",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#07131b",
-  "theme_color": "#07131b",
+  "background_color": "#07141B",
+  "theme_color": "#07141B",
   "icons": [
     {
       "src": "./icon.svg",

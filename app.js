@@ -1,4 +1,4 @@
-const translations={"ЕЛЕКТРОЕНЕРГИЙНА СИСТЕМА НА БЪЛГАРИЯ":"BULGARIAN POWER SYSTEM","ЗАРЕЖДАНЕ НА ОПЕРАТИВНИ ДАННИ":"LOADING OPERATIONAL DATA","ЧЕСТОТА:":"FREQUENCY:","Смяна на езика":"Change language","ЛИЧНИ УСТРОЙСТВА":"PERSONAL DEVICES","ДЖУЛЮНИЦА":"DZHULYUNITSA","БЪЛГАРИЯ":"BULGARIA","МАЛТА":"MALTA","ТЕМПЕРАТУРА":"TEMPERATURE","ВЛАЖНОСТ":"HUMIDITY","БАТЕРИЯ":"BATTERY","ПОСЛЕДНО ОБНОВЯВАНЕ":"LAST UPDATED","ИЗЧАКВАНЕ":"WAITING","ИЗЧАКВАНЕ НА ВРЪЗКА":"WAITING FOR CONNECTION","ОБНОВИ":"REFRESH","ВРЪЗКА С TUYA CLOUD":"TUYA CLOUD CONNECTION","НЕ Е КОНФИГУРИРАНО":"NOT CONFIGURED","Автоматично обновяване на 60 секунди · Последните валидни показания се запазват на екрана при временна загуба на връзка.":"Automatic refresh every 60 seconds · Last valid readings remain visible during temporary connection loss.","Енергиен хъб":"Energy Hub","ПРОИЗВОДСТВО ПО ЦЕНТРАЛИ / ИЗТОЧНИЦИ":"GENERATION BY PLANT / SOURCE","ТОВАР — ЕСО":"SYSTEM LOAD — ESO","РЕАЛИЗИРАН ТОВАР — ЕСО":"ACTUAL SYSTEM LOAD — ESO","ИЗЧАКВАНЕ НА ДАННИ ОТ ЕСО":"WAITING FOR ESO DATA","Графика на товара от ЕСО":"ESO system load chart","ТРАНСГРАНИЧНИ ПОТОЦИ (MW)":"CROSS-BORDER FLOWS (MW)","ТРАНСГРАНИЧНИ ПОТОЦИ":"CROSS-BORDER FLOWS","ТЕЦ „МАРИЦА ИЗТОК 2“ — ПРОИЗВОДСТВО ПО БЛОКОВЕ":"MARITSA EAST 2 TPP — UNIT GENERATION","Вертикални колонки с индивидуална скала: I–IV блок 0–185 MW · V–VIII блок 0–240 MW.":"Vertical bars with individual scales: Units I–IV 0–185 MW · Units V–VIII 0–240 MW.","ОБЩО ПРОИЗВОДСТВО":"TOTAL GENERATION","ЦЕНА НА ЕМИСИОННИТЕ ПРАВА CO₂ (EUA)":"CO₂ EMISSION ALLOWANCE PRICE (EUA)","ЦЕНА НА ЕМИСИОННИТЕ ПРАВА CO₂ (EU ETS / EUA)":"CO₂ EMISSION ALLOWANCE PRICE (EU ETS / EUA)","Изчакване на дневна котировка…":"Waiting for daily quote…","НЯМА ПОТВЪРДЕНА КОТИРОВКА ОТ TRADING ECONOMICS":"NO VERIFIED TRADING ECONOMICS QUOTE","Последна налична котировка:":"Last available quote:","Източник: oEnergetice · Борсова цена EUA":"Source: oEnergetice · EUA market price","България · Европа · Свят":"Bulgaria · Europe · World","Централизирано табло за новини от избрани надеждни източници в България, Европа и света.":"Centralized news dashboard from selected reliable sources in Bulgaria, Europe and worldwide.","МОДУЛЪТ Е ПРЕДВИДЕН · НЯМА ЗАРЕДЕНИ НОВИНИ":"MODULE PLANNED · NO NEWS LOADED","Метеорология · Планински камери · България · Малта":"Weather · Mountain Cameras · Bulgaria · Malta","ПРОГНОЗА ЗА ВРЕМЕТО — БЪЛГАРИЯ И МАЛТА":"WEATHER FORECAST — BULGARIA AND MALTA","Текущи условия, почасова прогноза за следващите 12 часа и прогноза за 7 дни. Източник: Open-Meteo.":"Current conditions, hourly forecast for the next 12 hours and a 7-day forecast. Source: Open-Meteo.","СОФИЯ":"SOFIA","ДЖУЛЮНИЦА":"DZHULYUNITSA","ЗАРЕЖДАНЕ…":"LOADING…","Очакване на данни":"Waiting for data","Усеща се":"Feels like","Влажност":"Humidity","Вятър":"Wind","Автоматично обновяване на всеки 15 минути · Часова зона: Europe/Sofia":"Automatic refresh every 15 minutes · Time zone: Europe/Sofia","⛰️ ПЛАНИНСКИ КАМЕРИ":"⛰️ MOUNTAIN WEBCAMS","Три камери в планинския мониторинг. Двоен клик върху изображение отваря изглед на цял екран; ESC или двоен клик затваря.":"Three mountain monitoring cameras. Double-click an image to open full screen; press ESC or double-click to close.","РИЛА · БОРОВЕЦ":"RILA · BOROVETS","Маркуджик 1 · 2345 m":"Markudjik 1 · 2345 m","СТАРА ПЛАНИНА":"BALKAN MOUNTAINS","Заслон Ботев · 2056 m":"Botev Shelter · 2056 m","РОДОПИ":"RHODOPE MOUNTAINS","Пампорово – Студенец · ≈1650 m":"Pamporovo – Studenets · ≈1650 m","ВИТОША":"VITOSHA","Алеко · 1840 m":"Aleko · 1840 m","● LIVE VIDEO":"● LIVE VIDEO","● CONNECTING":"● CONNECTING","LIVE SNAPSHOT · ОБНОВЯВАНЕ 3 СЕК.":"LIVE SNAPSHOT · REFRESH EVERY 3 SEC.","ESC / ЗАТВОРИ ✕":"ESC / CLOSE ✕","Планинска камера":"Mountain webcam","Снимковите потоци се обновяват през 3 секунди. Видеоизлъчването е от YouTube.":"Image feeds refresh every 3 seconds. Video stream provided by YouTube.","Управление и мониторинг на лични устройства":"Personal device management and monitoring","Тук ще бъдат събрани личните устройства, сензори и системи за наблюдение.":"Personal devices, sensors and monitoring systems will be collected here.","МОДУЛЪТ Е ГОТОВ ЗА ДОБАВЯНЕ НА УСТРОЙСТВА":"MODULE READY FOR DEVICE INTEGRATION","ЛИЧЕН ИНФОРМАЦИОНЕН ЦЕНТЪР":"PERSONAL INFORMATION CENTER","ДЕМО ИНТЕРФЕЙС · НЕ Е ЗА ОПЕРАТИВНИ РЕШЕНИЯ":"DEMO INTERFACE · NOT FOR OPERATIONAL DECISIONS","ТОВАР НА РБ":"BULGARIAN SYSTEM LOAD","ВНОС / ИЗНОС":"IMPORT / EXPORT","ССЕЕ + ПОМПИ":"BESS + PUMPED STORAGE","АЕЦ":"NUCLEAR","ТЕЦ":"THERMAL","ВЕЦ + МАЛКИ ВЕЦ":"HYDRO + SMALL HYDRO","ВЕИ":"RENEWABLES","АЕЦ Козлодуй":"Kozloduy NPP","Кондензационни ТЕЦ":"Condensing thermal plants","Топлофикационни ТЕЦ":"District heating plants","Заводски ТЕЦ":"Industrial power plants","ВЕЦ":"Hydro plants","Малки ВЕЦ":"Small hydro plants","ВяЕЦ":"Wind farms","ФЕЦ":"Solar PV","Био ЕЦ":"Biomass plants","ССЕЕ":"BESS","Помпи ПАВЕЦ":"Pumped-storage pumping","Сърбия":"Serbia","Румъния":"Romania","Турция":"Türkiye","С. Македония":"North Macedonia","Гърция":"Greece","БЛОК 5":"UNIT 5","БЛОК 6":"UNIT 6","ОБЩО АЕЦ КОЗЛОДУЙ":"KOZLODUY NPP TOTAL","СТАТУС НЕПОТВЪРДЕН":"STATUS UNCONFIRMED","Източникът за данните на блокове 5 и 6 предстои да бъде свързан.":"The data source for Units 5 and 6 is pending integration.","В РАБОТА":"IN SERVICE","ИЗВЪН РАБОТА":"OUT OF SERVICE","НЯМА ДАННИ":"NO DATA","Ясно":"Clear","Предимно ясно":"Mainly clear","Променлива облачност":"Partly cloudy","Облачно":"Cloudy","Мъгла":"Fog","Ръмеж":"Drizzle","Дъжд":"Rain","Сняг":"Snow","Краткотрайни превалявания":"Rain showers","Снежни превалявания":"Snow showers","Гръмотевична буря":"Thunderstorm","Променливо":"Variable","ПОЧАСОВО — СЛЕДВАЩИТЕ 12 ЧАСА":"HOURLY — NEXT 12 HOURS","дъжд":"rain","ОБНОВЕНО":"UPDATED","ДАННИТЕ СА ОСТАРЕЛИ":"DATA IS OUTDATED","ЧАСТИЧНИ ДАННИ":"PARTIAL DATA","НЯМА ВРЪЗКА СЪС СЪРВЪРА":"SERVER CONNECTION LOST"};
+const translations={"ЕНЕРГЕТИКА":"ENERGY","НОВИНИ":"NEWS","МЕТЕО ЦЕНТЪР":"WEATHER CENTER","ЛИЧНИ УСТРОЙСТВА":"PERSONAL DEVICES","РЕАЛНО ВРЕМЕ":"REAL TIME","ЧЕСТОТА:":"FREQUENCY:","ТОВАР НА РБ":"SYSTEM LOAD","ВНОС / ИЗНОС":"IMPORT / EXPORT","ССЕЕ + ПОМПИ":"BESS + PUMPS","ТЕЦ":"THERMAL","ВЕЦ + МАЛКИ ВЕЦ":"HYDRO + SMALL HPP","ВЕИ":"RES","ПРОИЗВОДСТВО ПО ЦЕНТРАЛИ / ИЗТОЧНИЦИ":"GENERATION BY PLANT / SOURCE","ТОВАР — ЕСО":"LOAD — ESO","РЕАЛИЗИРАН ТОВАР — ЖИВО ЕСО":"ACTUAL LOAD — LIVE ESO","ТРАНСГРАНИЧНИ ПОТОЦИ (MW)":"CROSS-BORDER FLOWS (MW)","АЕЦ КОЗЛОДУЙ — БЛОК 5 / БЛОК 6":"KOZLODUY NPP — UNIT 5 / UNIT 6","БЛОК 5":"UNIT 5","БЛОК 6":"UNIT 6","ОБЩО АЕЦ КОЗЛОДУЙ":"TOTAL KOZLODUY NPP","ТЕЦ МАРИЦА ИЗТОК 2 — ВСИЧКИ БЛОКОВЕ":"MARITSA EAST 2 TPP — ALL UNITS","ОБЩО:":"TOTAL:","ОБЩО (ЧАСТИЧНО):":"TOTAL (PARTIAL):","ИЗЧАКВАНЕ":"WAITING","В РАБОТА":"IN SERVICE","ИЗВЪН РАБОТА":"OUT OF SERVICE","Температура":"Temperature","Влажност":"Humidity","Батерия":"Battery","ДЖУЛЮНИЦА · TUYA SENSOR":"DZHULYUNITSA · TUYA SENSOR","МАЛТА · TUYA SENSOR":"MALTA · TUYA SENSOR","Температура / влажност / батерия":"Temperature / humidity / battery","ОБНОВИ СЕГА":"REFRESH NOW","НАСТРОЙКИ TUYA":"TUYA SETTINGS","ЕЛЕКТРОЕНЕРГИЙНА СИСТЕМА НА БЪЛГАРИЯ":"BULGARIAN POWER SYSTEM","ЗАРЕЖДАНЕ НА ОПЕРАТИВНИ ДАННИ":"LOADING OPERATIONAL DATA","ЧЕСТОТА:":"FREQUENCY:","Смяна на езика":"Change language","ЛИЧНИ УСТРОЙСТВА":"PERSONAL DEVICES","ДЖУЛЮНИЦА":"DZHULYUNITSA","БЪЛГАРИЯ":"BULGARIA","МАЛТА":"MALTA","ТЕМПЕРАТУРА":"TEMPERATURE","ВЛАЖНОСТ":"HUMIDITY","БАТЕРИЯ":"BATTERY","ПОСЛЕДНО ОБНОВЯВАНЕ":"LAST UPDATED","ИЗЧАКВАНЕ":"WAITING","ИЗЧАКВАНЕ НА ВРЪЗКА":"WAITING FOR CONNECTION","ОБНОВИ":"REFRESH","ВРЪЗКА С TUYA CLOUD":"TUYA CLOUD CONNECTION","НЕ Е КОНФИГУРИРАНО":"NOT CONFIGURED","Автоматично обновяване на 60 секунди · Последните валидни показания се запазват на екрана при временна загуба на връзка.":"Automatic refresh every 60 seconds · Last valid readings remain visible during temporary connection loss.","Енергиен хъб":"Energy Hub","ПРОИЗВОДСТВО ПО ЦЕНТРАЛИ / ИЗТОЧНИЦИ":"GENERATION BY PLANT / SOURCE","ТОВАР — ЕСО":"SYSTEM LOAD — ESO","РЕАЛИЗИРАН ТОВАР — ЕСО":"ACTUAL SYSTEM LOAD — ESO","ИЗЧАКВАНЕ НА ДАННИ ОТ ЕСО":"WAITING FOR ESO DATA","Графика на товара от ЕСО":"ESO system load chart","ТРАНСГРАНИЧНИ ПОТОЦИ (MW)":"CROSS-BORDER FLOWS (MW)","ТРАНСГРАНИЧНИ ПОТОЦИ":"CROSS-BORDER FLOWS","ТЕЦ „МАРИЦА ИЗТОК 2“ — ПРОИЗВОДСТВО ПО БЛОКОВЕ":"MARITSA EAST 2 TPP — UNIT GENERATION","Вертикални колонки с индивидуална скала: I–IV блок 0–185 MW · V–VIII блок 0–240 MW.":"Vertical bars with individual scales: Units I–IV 0–185 MW · Units V–VIII 0–240 MW.","ОБЩО ПРОИЗВОДСТВО":"TOTAL GENERATION","ЦЕНА НА ЕМИСИОННИТЕ ПРАВА CO₂ (EUA)":"CO₂ EMISSION ALLOWANCE PRICE (EUA)","ЦЕНА НА ЕМИСИОННИТЕ ПРАВА CO₂ (EU ETS / EUA)":"CO₂ EMISSION ALLOWANCE PRICE (EU ETS / EUA)","Изчакване на дневна котировка…":"Waiting for daily quote…","НЯМА ПОТВЪРДЕНА КОТИРОВКА ОТ TRADING ECONOMICS":"NO VERIFIED TRADING ECONOMICS QUOTE","Последна налична котировка:":"Last available quote:","Източник: oEnergetice · Борсова цена EUA":"Source: oEnergetice · EUA market price","България · Европа · Свят":"Bulgaria · Europe · World","Централизирано табло за новини от избрани надеждни източници в България, Европа и света.":"Centralized news dashboard from selected reliable sources in Bulgaria, Europe and worldwide.","МОДУЛЪТ Е ПРЕДВИДЕН · НЯМА ЗАРЕДЕНИ НОВИНИ":"MODULE PLANNED · NO NEWS LOADED","Метеорология · Планински камери · България · Малта":"Weather · Mountain Cameras · Bulgaria · Malta","ПРОГНОЗА ЗА ВРЕМЕТО — БЪЛГАРИЯ И МАЛТА":"WEATHER FORECAST — BULGARIA AND MALTA","Текущи условия, почасова прогноза за следващите 12 часа и прогноза за 7 дни. Източник: Open-Meteo.":"Current conditions, hourly forecast for the next 12 hours and a 7-day forecast. Source: Open-Meteo.","СОФИЯ":"SOFIA","ДЖУЛЮНИЦА":"DZHULYUNITSA","ЗАРЕЖДАНЕ…":"LOADING…","Очакване на данни":"Waiting for data","Усеща се":"Feels like","Влажност":"Humidity","Вятър":"Wind","Автоматично обновяване на всеки 15 минути · Часова зона: Europe/Sofia":"Automatic refresh every 15 minutes · Time zone: Europe/Sofia","⛰️ ПЛАНИНСКИ КАМЕРИ":"⛰️ MOUNTAIN WEBCAMS","Три камери в планинския мониторинг. Двоен клик върху изображение отваря изглед на цял екран; ESC или двоен клик затваря.":"Three mountain monitoring cameras. Double-click an image to open full screen; press ESC or double-click to close.","РИЛА · БОРОВЕЦ":"RILA · BOROVETS","Маркуджик 1 · 2345 m":"Markudjik 1 · 2345 m","СТАРА ПЛАНИНА":"BALKAN MOUNTAINS","Заслон Ботев · 2056 m":"Botev Shelter · 2056 m","РОДОПИ":"RHODOPE MOUNTAINS","Пампорово – Студенец · ≈1650 m":"Pamporovo – Studenets · ≈1650 m","ВИТОША":"VITOSHA","Алеко · 1840 m":"Aleko · 1840 m","● LIVE VIDEO":"● LIVE VIDEO","● CONNECTING":"● CONNECTING","LIVE SNAPSHOT · ОБНОВЯВАНЕ 3 СЕК.":"LIVE SNAPSHOT · REFRESH EVERY 3 SEC.","ESC / ЗАТВОРИ ✕":"ESC / CLOSE ✕","Планинска камера":"Mountain webcam","Снимковите потоци се обновяват през 3 секунди. Видеоизлъчването е от YouTube.":"Image feeds refresh every 3 seconds. Video stream provided by YouTube.","Управление и мониторинг на лични устройства":"Personal device management and monitoring","Тук ще бъдат събрани личните устройства, сензори и системи за наблюдение.":"Personal devices, sensors and monitoring systems will be collected here.","МОДУЛЪТ Е ГОТОВ ЗА ДОБАВЯНЕ НА УСТРОЙСТВА":"MODULE READY FOR DEVICE INTEGRATION","ЛИЧЕН ИНФОРМАЦИОНЕН ЦЕНТЪР":"PERSONAL INFORMATION CENTER","ДЕМО ИНТЕРФЕЙС · НЕ Е ЗА ОПЕРАТИВНИ РЕШЕНИЯ":"DEMO INTERFACE · NOT FOR OPERATIONAL DECISIONS","ТОВАР НА РБ":"BULGARIAN SYSTEM LOAD","ВНОС / ИЗНОС":"IMPORT / EXPORT","ССЕЕ + ПОМПИ":"BESS + PUMPED STORAGE","АЕЦ":"NUCLEAR","ТЕЦ":"THERMAL","ВЕЦ + МАЛКИ ВЕЦ":"HYDRO + SMALL HYDRO","ВЕИ":"RENEWABLES","АЕЦ Козлодуй":"Kozloduy NPP","Кондензационни ТЕЦ":"Condensing thermal plants","Топлофикационни ТЕЦ":"District heating plants","Заводски ТЕЦ":"Industrial power plants","ВЕЦ":"Hydro plants","Малки ВЕЦ":"Small hydro plants","ВяЕЦ":"Wind farms","ФЕЦ":"Solar PV","Био ЕЦ":"Biomass plants","ССЕЕ":"BESS","Помпи ПАВЕЦ":"Pumped-storage pumping","Сърбия":"Serbia","Румъния":"Romania","Турция":"Türkiye","С. Македония":"North Macedonia","Гърция":"Greece","БЛОК 5":"UNIT 5","БЛОК 6":"UNIT 6","ОБЩО АЕЦ КОЗЛОДУЙ":"KOZLODUY NPP TOTAL","СТАТУС НЕПОТВЪРДЕН":"STATUS UNCONFIRMED","Източникът за данните на блокове 5 и 6 предстои да бъде свързан.":"The data source for Units 5 and 6 is pending integration.","В РАБОТА":"IN SERVICE","ИЗВЪН РАБОТА":"OUT OF SERVICE","НЯМА ДАННИ":"NO DATA","Ясно":"Clear","Предимно ясно":"Mainly clear","Променлива облачност":"Partly cloudy","Облачно":"Cloudy","Мъгла":"Fog","Ръмеж":"Drizzle","Дъжд":"Rain","Сняг":"Snow","Краткотрайни превалявания":"Rain showers","Снежни превалявания":"Snow showers","Гръмотевична буря":"Thunderstorm","Променливо":"Variable","ПОЧАСОВО — СЛЕДВАЩИТЕ 12 ЧАСА":"HOURLY — NEXT 12 HOURS","дъжд":"rain","ОБНОВЕНО":"UPDATED","ДАННИТЕ СА ОСТАРЕЛИ":"DATA IS OUTDATED","ЧАСТИЧНИ ДАННИ":"PARTIAL DATA","НЯМА ВРЪЗКА СЪС СЪРВЪРА":"SERVER CONNECTION LOST"};
 let currentLanguage="bg";
 const originalTextNodes=new WeakMap();
 const originalAttributes=new WeakMap();
@@ -30,39 +30,38 @@ function applyLanguage(){
 
 const $ = s => document.querySelector(s);
 const fmt = (n,d=0) => Number(n).toLocaleString("bg-BG",{maximumFractionDigits:d,minimumFractionDigits:d});
-const state = {lastUpdated:null, loadSeries:[], values:{}};
+const state = {lastUpdated:null, loadSeries:[], values:{}, tpp2:null, tuya:{}};
 let cycleInFlight=false;
 const gaugeDefs = [
-  {key:"load",label:"ТОВАР НА РБ",min:0,max:10000,marks:["0","2k","4k","6k","8k","10k"]},
-  {key:"net",label:"ВНОС / ИЗНОС",min:-4000,max:4000,marks:["-4k","-3.5k","-3k","-2.5k","-2k","-1.5k","-1k","-0.5k","0","0.5k","1k","1.5k","2k","2.5k","3k","3.5k","4k"]},
-  {key:"bess",label:"ССЕЕ + ПОМПИ",min:-5000,max:5000,marks:["-5k","-4.5k","-4k","-3.5k","-3k","-2.5k","-2k","-1.5k","-1k","-0.5k","0","0.5k","1k","1.5k","2k","2.5k","3k","3.5k","4k","4.5k","5k"]},
-  {key:"nuclear",label:"АЕЦ",min:0,max:2500,marks:["0","0.5k","1k","1.5k","2k","2.5k"]},
-  {key:"thermal",label:"ТЕЦ",min:0,max:4000,marks:["0","0.5k","1k","1.5k","2k","2.5k","3k","3.5k","4k"]},
-  {key:"hydro",label:"ВЕЦ + МАЛКИ ВЕЦ",min:0,max:3000,marks:["0","0.5k","1k","1.5k","2k","2.5k","3k"]},
-  {key:"renew",label:"ВЕИ",min:0,max:10000,marks:["0","2k","4k","6k","8k","10k"]}
+  {key:"load",label:"ТОВАР НА РБ",min:0,max:10000,marks:["0","2.5k","5k","7.5k","10k"]},
+  {key:"net",label:"ВНОС / ИЗНОС",min:-4000,max:4000,marks:["-4k","-2k","0","2k","4k"]},
+  {key:"bess",label:"ССЕЕ + ПОМПИ",min:-5000,max:5000,marks:["-5k","-2.5k","0","2.5k","5k"]},
+  {key:"thermal",label:"ТЕЦ",min:0,max:6500,marks:["0","1.625k","3.25k","4.875k","6.5k"]},
+  {key:"hydro",label:"ВЕЦ + МАЛКИ ВЕЦ",min:0,max:3500,marks:["0","0.875k","1.75k","2.625k","3.5k"]},
+  {key:"renew",label:"ВЕИ",min:0,max:10000,marks:["0","2.5k","5k","7.5k","10k"]}
 ];
-const productionDefs = [["АЕЦ Козлодуй","АЕЦ"],["Кондензационни ТЕЦ","Кондензационни ТЕЦ"],["Топлофикационни ТЕЦ","Топлофикационни ТЕЦ"],["Заводски ТЕЦ","Заводски ТЕЦ"],["ВЕЦ","ВЕЦ"],["Малки ВЕЦ","Малки ВЕЦ"],["ВяЕЦ","ВяЕЦ"],["ФЕЦ","ФЕЦ"],["Био ЕЦ","Био ЕЦ"],["ССЕЕ","ССЕЕ"],["Помпи ПАВЕЦ","Помпи"]];
+const productionDefs = [["Кондензационни ТЕЦ","Кондензационни ТЕЦ"],["Топлофикационни ТЕЦ","Топлофикационни ТЕЦ"],["Заводски ТЕЦ","Заводски ТЕЦ"],["ВЕЦ","ВЕЦ"],["Малки ВЕЦ","Малки ВЕЦ"],["ВяЕЦ","ВяЕЦ"],["ФЕЦ","ФЕЦ"],["Био ЕЦ","Био ЕЦ"],["ССЕЕ","ССЕЕ"],["Помпи ПАВЕЦ","Помпи"]];
 const countries = [["Сърбия","SR_mw"],["Румъния","RO_mw"],["Турция","TR_mw"],["С. Македония","MK_mw"],["Гърция","GR_mw"]];
 function gaugeSvg(g,v){
   const cx=100,cy=91,r=77;
   const valid=v!==null&&v!==undefined&&Number.isFinite(Number(v));
   let ticks="";
   for(let i=0;i<=40;i++){
-    const a=(150+i*6)*Math.PI/180;
+    const a=(135+i*6.75)*Math.PI/180;
     const inner=r-(i%5===0?15:8);
     ticks+=`<line x1="${cx+Math.cos(a)*inner}" y1="${cy+Math.sin(a)*inner}" x2="${cx+Math.cos(a)*r}" y2="${cy+Math.sin(a)*r}" stroke="${i%5===0?"#263b43":"#71838a"}" stroke-width="${i%5===0?2.8:1.5}"/>`;
   }
   const last=g.marks.length-1;
   const labelIndexes=[0,Math.round(last*.25),Math.round(last*.5),Math.round(last*.75),last];
   const labels=[...new Set(labelIndexes)].map(i=>{
-    const a=(150+(i/last)*240)*Math.PI/180;
+    const a=(135+(i/last)*270)*Math.PI/180;
     const isZero=i===Math.round(last/2);
     return `<text x="${cx+Math.cos(a)*(isZero?43:49)}" y="${cy+Math.sin(a)*(isZero?43:49)+3}" text-anchor="middle" font-size="${isZero?13:12}" font-weight="900" fill="#263b43">${g.marks[i]}</text>`;
   }).join("");
   let needle="";
   if(valid){
     const ratio=Math.max(0,Math.min(1,(Number(v)-g.min)/(g.max-g.min)));
-    const a=(150+ratio*240)*Math.PI/180;
+    const a=(135+ratio*270)*Math.PI/180;
     const tipX=cx+Math.cos(a)*75,tipY=cy+Math.sin(a)*75;
     const tailX=cx-Math.cos(a)*7,tailY=cy-Math.sin(a)*7;
     needle=`<line x1="${tailX}" y1="${tailY}" x2="${tipX}" y2="${tipY}" stroke="#5b252a" stroke-width="3.2" stroke-linecap="round"/><line x1="${tailX}" y1="${tailY}" x2="${tipX}" y2="${tipY}" stroke="#e32636" stroke-width="1.8" stroke-linecap="round"/>`;
@@ -72,11 +71,13 @@ function gaugeSvg(g,v){
     ${ticks}${labels}${needle}
     <circle cx="100" cy="91" r="10" fill="#263b43" stroke="#eef2f3" stroke-width="2"/>
     <circle cx="100" cy="91" r="5" fill="#e32636"/>
+    <text x="100" y="134" text-anchor="middle" font-family="Consolas,monospace" font-size="12" font-weight="700" fill="#10191d">${valid?fmt(Number(v)):"—"}</text>
+    <text x="100" y="148" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="7" fill="#596a71">MW</text>
   </svg>`;
 }
-function renderGauges(data={}){$("#gauges").innerHTML=gaugeDefs.map(g=>{const v=data[g.key];return `<article class="gauge-card"><h3>${g.label}</h3>${gaugeSvg(g,v)}<div class="gauge-value">${v==null?"—":fmt(v)}</div><div class="gauge-unit">MW</div></article>`;}).join("")+`<section class="panel npp npp-gauge-slot"><h2>АЕЦ КОЗЛОДУЙ — БЛОК 5 / БЛОК 6</h2><div class="unit"><b>БЛОК 5</b><strong class="blue">— MW</strong><small>СТАТУС НЕПОТВЪРДЕН</small></div><div class="unit"><b>БЛОК 6</b><strong class="green">— MW</strong><small>СТАТУС НЕПОТВЪРДЕН</small></div><div class="total"><b>ОБЩО АЕЦ КОЗЛОДУЙ</b><strong>— MW</strong></div><p class="note">Източникът за данните на блокове 5 и 6 предстои да бъде свързан.</p></section>`;}
+function renderGauges(data={}){$("#gauges").innerHTML=gaugeDefs.map(g=>{const v=data[g.key];return `<article class="gauge-card"><h3>${g.label}</h3>${gaugeSvg(g,v)}</article>`;}).join("");}
 function renderProduction(data={}){$("#production").innerHTML=productionDefs.map(([label,key])=>{const v=data[key];return `<div class="production-row"><span>${label}</span><strong>${v==null?"—":fmt(v)+" MW"}</strong></div>`;}).join("");}
-function renderFlows(data={}){$("#flows").innerHTML=countries.map(([name,key])=>{const v=data[key];const width=v==null?0:Math.min(45,Math.abs(v)/1800*45);return `<div class="flow-row"><span>${name}</span><div class="track"><i class="bar ${v>=0?"pos":"neg"}" style="width:${width}%"></i></div><b class="flow-value ${v>=0?"pos-text":"neg-text"}">${v==null?"—":(v>0?"+":"")+fmt(v)}</b></div>`;}).join("");}
+function renderFlows(data={}){$("#flows").innerHTML=countries.map(([name,key])=>{const v=data[key],width=v==null?0:Math.min(50,Math.abs(v)/3000*50);return `<div class="flow-row"><span>${name}</span><div class="track"><i class="bar ${v>=0?"pos":"neg"}" style="width:${width}%"></i></div><b class="flow-value ${v>=0?"pos-text":"neg-text"}">${v==null?"—":(v>0?"+":"")+fmt(v)}</b></div>`;}).join("");}
 function num(v){if(typeof v==="number"&&Number.isFinite(v))return v;if(typeof v==="string"){const n=Number(v.replace(/\s/g,"").replace(",","."));if(Number.isFinite(n))return n;}return null;}
 function renderChart(points){const svg=$("#chart");if(!points||points.length<2){svg.innerHTML="";return;}const vals=points.map(p=>p.v),lo=Math.min(...vals)-100,hi=Math.max(...vals)+100;const x0=42,x1=620,y0=25,y1=158;let grid="";for(let i=0;i<5;i++){const y=y0+i*(y1-y0)/4,v=hi-(hi-lo)*i/4;grid+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#d4dde0"/><text x="34" y="${y+4}" text-anchor="end" font-size="10" fill="#718087">${Math.round(v)}</text>`;}const coords=vals.map((v,i)=>`${x0+i*(x1-x0)/Math.max(1,vals.length-1)},${y1-(v-lo)/(hi-lo)*(y1-y0)}`).join(" ");let timeLabels="";for(let i=0;i<5;i++){const index=Math.round(i*(points.length-1)/4),stamp=Date.parse(points[index].t);const label=Number.isFinite(stamp)?new Date(stamp).toLocaleTimeString("bg-BG",{timeZone:"Europe/Sofia",hour:"2-digit",minute:"2-digit",hour12:false}):"";const x=x0+i*(x1-x0)/4;timeLabels+=`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y1+4}" stroke="#718087"/><text x="${x}" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#52636a">${label}</text>`;}svg.innerHTML=grid+`<polyline points="${coords}" fill="none" stroke="#087f99" stroke-width="2.5"/>`+timeLabels;}
 function render(){renderGauges(state.values);renderProduction(state.values);renderFlows(state.values);applyLanguage();}
@@ -93,6 +94,7 @@ async function cycle(){
     const names=Object.keys(src);
     const ok=names.filter(k=>src[k]&&src[k].ok).length;
     for(const [name,item] of Object.entries(src)){if(!item.ok)errors.push(name+": "+(item.error||"source error"));}
+    state.tpp2=snapshot.tpp2||(src.tpp2&&!src.tpp2.ok?{error:src.tpp2.error}:null);
     const updated=Date.parse(snapshot.updated_at||"");
     if(Number.isFinite(updated))state.lastUpdated=updated;
     const age=updated?Math.max(0,(Date.now()-updated)/60000):Infinity;
@@ -107,7 +109,6 @@ async function cycle(){
       load:num(v.load),
       net:v.net==null?null:-num(v.net),
       bess:bessNet,
-      nuclear:num(v.nuclear),
       thermal:num(v.thermal),
       hydro:num(v.hydro),
       renew:num(v.renew),
@@ -131,9 +132,11 @@ async function cycle(){
     const pts=(snapshot.series||[]).map(p=>({t:p.t,v:num(p.v)})).filter(p=>p.t&&p.v!=null);
     if(pts.length>=2){state.loadSeries=pts;renderChart(pts);}
     render();
+    renderTpp2Blocks();
+    applyLanguage();
     if(v.frequency!=null)$(".frequency b").textContent=fmt(v.frequency,2)+" Hz";
     $(".frequency").title=(src.frequency?.provider||"ЕСО frequency endpoint")+" · snapshot: "+(snapshot.updated_at||"—");
-    if(v.ibex!=null){document.querySelectorAll(".market b").forEach(el=>el.textContent=fmt(v.ibex,2)+" €/MWh");}
+    if(v.ibex!=null){document.querySelectorAll(".top-market b").forEach(el=>el.textContent=fmt(v.ibex,2)+" €/MWh");}
     const co2Price=num(v.co2_eur_t),co2Change=num(v.co2_daily_percent);
     const co2El=$("#co2-price"),co2Meta=$("#co2-meta");
     if(co2El)co2El.innerHTML=(co2Price==null?"—":fmt(co2Price,2))+" <span>€/tCO₂</span>";
@@ -176,31 +179,19 @@ async function cycle(){
   }
 }
 /* Legacy numerical chart disabled: official TPP2 module is embedded directly. */
-const tpp2BlockData = [
-  {name:"I",key:"tpp2_unit_1",mw:null,max:185},
-  {name:"II",key:"tpp2_unit_2",mw:null,max:185},
-  {name:"III",key:"tpp2_unit_3",mw:null,max:185},
-  {name:"IV",key:"tpp2_unit_4",mw:null,max:185},
-  {name:"V",key:"tpp2_unit_5",mw:null,max:240},
-  {name:"VI",key:"tpp2_unit_6",mw:null,max:240},
-  {name:"VII",key:"tpp2_unit_7",mw:null,max:240},
-  {name:"VIII",key:"tpp2_unit_8",mw:null,max:240}
-];
+const tpp2BlockData = ["I","II","III","IV","V","VI","VII","VIII"].map((name,i)=>({name,key:"block"+(i+1)}));
 function renderTpp2Blocks(){
-  const chart=$("#tpp2Blocks"),total=$("#tpp2Total"),status=$("#tpp2DataStatus");
-  if(!chart||!total)return;
-  const values=state.values||{};
-  tpp2BlockData.forEach(b=>{const v=values[b.key];b.mw=Number.isFinite(Number(v))&&v!==null?Number(v):null;});
-  chart.innerHTML=tpp2BlockData.map(b=>{
-    const valid=Number.isFinite(b.mw);
-    const value=valid?Math.max(0,Math.min(b.mw,b.max)):0;
-    const pct=(value/b.max)*100;
-    const ticks=[0,25,50,75,100].map(t=>'<span class="tpp2-gridline" style="bottom:'+t+'%"></span>').join("");
-    return '<div class="tpp2-bar-col"><div class="tpp2-value">'+(valid?fmt(value,0):'—')+' <small>MW</small></div><div class="tpp2-track" role="img" aria-label="Блок '+b.name+': '+(valid?fmt(value,0):'няма данни')+' MW">'+ticks+(valid?'<div class="tpp2-bar" style="height:'+pct+'%"></div>':'')+'</div><div class="tpp2-block">БЛОК '+b.name+'</div><div class="tpp2-scale">0–'+b.max+' MW</div></div>';
-  }).join("");
-  const available=tpp2BlockData.filter(b=>Number.isFinite(b.mw));
-  total.textContent=available.length===8?fmt(available.reduce((s,b)=>s+b.mw,0),2)+" MW":"— MW";
-  if(status)status.textContent=available.length===8?"ОФИЦИАЛНИ СТОЙНОСТИ · 8/8 БЛОКА": "НЯМА ПОТВЪРДЕНИ ЧИСЛОВИ ДАННИ · "+available.length+"/8 БЛОКА";
+  const grid=$("#tpp2Blocks"),total=$("#tpp2Total"),status=$("#tpp2DataStatus"),updated=$("#tpp2Updated");
+  if(!grid||!total)return;
+  const data=state.tpp2||{};
+  const values=tpp2BlockData.map((b,i)=>({name:b.name,value:num(data["block"+(i+1)])}));
+  const valid=values.filter(x=>x.value!==null);
+  grid.innerHTML=values.map(x=>`<div class="tpp2-unit"><span>${currentLanguage==="en"?"UNIT":"БЛОК"} ${x.name}</span><strong class="${x.value!==null&&x.value>0?"live":""}">${x.value===null?"— MW":fmt(x.value,1)+" MW"}</strong></div>`).join("");
+  const complete=data.complete===true||valid.length===8;
+  const sum=num(data.total_mw)??valid.reduce((acc,x)=>acc+(x.value||0),0);
+  total.textContent=(currentLanguage==="en"?(complete?"TOTAL: ":"TOTAL (PARTIAL): "):(complete?"ОБЩО: ":"ОБЩО (ЧАСТИЧНО): "))+(valid.length?fmt(sum,1)+" MW":"— MW");
+  if(status)status.textContent=data.error?(valid.length?"● LAST VALID / ERROR":"● NO DATA"):complete?"● LIVE":valid.length?"● PARTIAL":"● ИЗЧАКВАНЕ";
+  if(updated)updated.textContent=data.received_at?(currentLanguage==="en"?"Updated: ":"Обновено: ")+data.received_at:"—";
 }
 renderGauges();renderProduction();renderFlows();applyLanguage();
 function refreshOfficialTpp2Frame(){
@@ -210,11 +201,10 @@ function refreshOfficialTpp2Frame(){
   frame.src=url;
   if(label)label.textContent="ПОСЛЕДНО ПРЕЗАРЕЖДАНЕ: "+new Date().toLocaleTimeString("bg-BG",{hour12:false});
 }
-refreshOfficialTpp2Frame();
-setInterval(refreshOfficialTpp2Frame,60000);
+
 function tick(){$("#clock").textContent=new Date().toLocaleTimeString("bg-BG",{hour12:false});}tick();setInterval(tick,1000);
 document.querySelectorAll(".module").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".module").forEach(b=>b.classList.toggle("active",b===btn));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===btn.dataset.page));}));
-$("#languageBtn").addEventListener("click",()=>{currentLanguage=currentLanguage==="bg"?"en":"bg";applyLanguage();});
+$("#languageBtn").addEventListener("click",()=>{currentLanguage=currentLanguage==="bg"?"en":"bg";render();renderTpp2Blocks();applyLanguage();if(document.getElementById("devices")?.classList.contains("active"))refreshTuyaDevices();});
 cycle();setInterval(cycle,10000);
 /* All ESO operational values now come from the Python collector snapshot. */
 
@@ -240,14 +230,13 @@ function renderThermalUnitBars(chartId,totalId,units){
   const measured=units.filter(unit=>Number.isFinite(unit.mw));
   total.textContent=measured.length?fmt(measured.reduce((sum,unit)=>sum+unit.mw,0),2)+" MW":"НЯМА ДАННИ";
 }
-renderThermalUnitBars("cg3Blocks","cg3Total",additionalThermalUnits.cg3);
-renderThermalUnitBars("bobovDolBlocks","bobovDolTotal",additionalThermalUnits.bobovDol);
+
 
 /* Weather forecast for Sofia and Dzhulyunitsa — Open-Meteo, no API key */
 const weatherPlaces=[
   {id:"weather-sofia",lat:42.6977,lon:23.3219,timezone:"Europe/Sofia"},
-  {id:"weather-dzhulyunitsa",lat:43.13668,lon:25.90033,timezone:"Europe/Sofia"},
-  {id:"weather-marsaxlokk",lat:35.8417,lon:14.5445,timezone:"Europe/Malta"}
+  {id:"weather-dzhulyunitsa",lat:43.13759,lon:25.90196,timezone:"Europe/Sofia"},
+  {id:"weather-marsaxlokk",lat:35.84214,lon:14.54296,timezone:"Europe/Malta"}
 ];
 function weatherDescription(code){
   if(code===0)return ["☀️","Ясно"];
@@ -509,72 +498,64 @@ document.getElementById("news-refresh")?.addEventListener("click",refreshNews);
 refreshNews();setInterval(refreshNews,10*60*1000);
 
 
-/* Tuya Cloud sensor monitoring. Credentials remain server-side in Cloudflare Worker. */
+/* Tuya Cloud sensor monitoring — same three metrics as MIK_HUB.pyw */
 const TUYA_API_URL = window.MILCHO_HUB_TUYA_API_URL || "";
-let tuyaRefreshInFlight = false;
-const tuyaSensorConfig = [{key:"dzhulyunitsa"},{key:"malta"}];
-function tuyaParseReadings(items){
+let tuyaRefreshInFlight=false;
+function tuyaParseReadings(items,key){
   const values={temperature:null,humidity:null,battery:null};
   const rows=Array.isArray(items)?items:(Array.isArray(items?.result)?items.result:[]);
   for(const item of rows){
     if(!item||typeof item!=="object")continue;
-    const key=String(item.code||"").toLowerCase(),raw=item.value;
+    const code=String(item.code||"").toLowerCase(),raw=item.value;
     if(raw===undefined||raw===null)continue;
-    if(key.includes("temp")||key.includes("temperature")||["va_temperature","temp_current"].includes(key)){
-      let n=Number(raw);if(Number.isFinite(n)){if(Number.isInteger(n)&&Math.abs(n)>=10)n/=10;values.temperature=n;}
-    }else if(key.includes("humidity")||key.includes("hum")||["va_humidity","humidity_value"].includes(key)){
-      let n=Number(raw);if(Number.isFinite(n)){if(Number.isInteger(n)&&n>=100)n/=10;values.humidity=n;}
-    }else if(key.includes("battery")||["battery_state","va_battery"].includes(key)){values.battery=raw;}
+    try{
+      if(code.includes("temp")||code.includes("temperature")||["va_temperature","temp_current"].includes(code)){
+        let n=Number(raw);if(Number.isFinite(n)){if(Number.isInteger(n)&&Math.abs(n)>=10)n/=10;values.temperature=n;}
+      }else if(code.includes("humidity")||code.includes("hum")||["va_humidity","humidity_value"].includes(code)){
+        let n=Number(raw);if(Number.isFinite(n)){if(key==="dzhulyunitsa"&&Number.isInteger(n)&&n>=100)n/=10;values.humidity=n;}
+      }else if(code.includes("battery")||["battery_state","va_battery"].includes(code)){values.battery=raw;}
+    }catch(_){}
   }
   return values;
 }
 function tuyaSetText(id,value){const el=document.getElementById(id);if(el)el.textContent=value;}
-function tuyaSetState(key,state,label){const el=document.getElementById("tuya-status-"+key);if(el){el.className="device-state "+state;el.textContent=label;}}
-function tuyaRenderDevice(key,items,stamp){
-  const v=tuyaParseReadings(items);
-  tuyaSetText("tuya-temp-"+key,v.temperature===null?"—.-°C":v.temperature.toFixed(1)+"°C");
-  tuyaSetText("tuya-humidity-"+key,v.humidity===null?"—%":fmt(v.humidity,0)+"%");
-  tuyaSetText("tuya-battery-"+key,v.battery===null?"—":String(v.battery)+(Number.isFinite(Number(v.battery))?"%":""));
-  tuyaSetText("tuya-time-"+key,stamp||"—");
-  const valid=v.temperature!==null||v.humidity!==null||v.battery!==null;
-  tuyaSetState(key,valid?"online":"error",valid?"● ONLINE":"● NO DATA");
+function tuyaRenderDevice(key,items){
+  const v=tuyaParseReadings(items,key);
+  tuyaSetText("tuya-temp-"+key,v.temperature===null?"—":v.temperature.toFixed(1)+" °C");
+  tuyaSetText("tuya-humidity-"+key,v.humidity===null?"—":fmt(v.humidity,0)+" %");
+  tuyaSetText("tuya-battery-"+key,v.battery===null?"—":String(v.battery)+" %");
+  state.tuya[key]=v;
 }
 async function refreshTuyaDevices(){
   if(tuyaRefreshInFlight)return;
   tuyaRefreshInFlight=true;
-  const stamp=document.getElementById("tuya-updated");
-  const message=document.getElementById("tuya-connection-message");
-  const pill=document.getElementById("tuya-connection-state");
-  const setPill=(state,label)=>{if(pill){pill.className="connection-pill "+state; pill.textContent=label;}};
+  const stamp=document.getElementById("tuya-updated"),status=document.getElementById("devices-status");
+  const setStatus=(message,color)=>{if(status){status.textContent=message;status.style.color=color||"var(--muted)";}};
   try{
     if(!TUYA_API_URL){
-      tuyaSensorConfig.forEach(d=>tuyaSetState(d.key,"waiting","● WAITING"));
-      if(stamp)stamp.textContent=currentLanguage==="en"?"WORKER URL NOT SET":"ЛИПСВА АДРЕС НА WORKER";
-      if(message)message.textContent=currentLanguage==="en"?"Set window.MILCHO_HUB_TUYA_API_URL to the deployed Cloudflare Worker endpoint ending in /api/devices. Store Tuya credentials only as Worker secrets.":"Задай window.MILCHO_HUB_TUYA_API_URL към Cloudflare Worker адрес, завършващ с /api/devices. Tuya ключовете се пазят само като Worker secrets.";
-      setPill("waiting",currentLanguage==="en"?"NOT CONFIGURED":"НЕ Е КОНФИГУРИРАНО");
+      setStatus(currentLanguage==="en"?"Tuya: waiting for Cloudflare Worker configuration":"Tuya: изчаква конфигурация","#ff963d");
+      if(stamp)stamp.textContent=currentLanguage==="en"?"Worker URL not configured":"Адресът на Worker не е зададен";
       return;
     }
-    if(stamp)stamp.textContent=currentLanguage==="en"?"CONNECTING…":"СВЪРЗВАНЕ…";
+    setStatus(currentLanguage==="en"?"Connecting to Tuya…":"Свързване с Tuya…","#ff963d");
     const response=await fetch(TUYA_API_URL,{method:"GET",cache:"no-store"});
     const payload=await response.json();
     if(!response.ok||!payload.ok)throw new Error(payload.message||("HTTP "+response.status));
     const updated=new Date(payload.updated_at||Date.now()).toLocaleTimeString(currentLanguage==="en"?"en-GB":"bg-BG",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
-    for(const device of tuyaSensorConfig){
-      const rows=payload.devices?.[device.key];
-      if(Array.isArray(rows))tuyaRenderDevice(device.key,rows,updated);
-      else tuyaSetState(device.key,"error","● NO DATA");
-    }
-    if(stamp)stamp.textContent=(currentLanguage==="en"?"UPDATED ":"ОБНОВЕНО ")+updated;
-    if(message)message.textContent=currentLanguage==="en"?"Tuya Cloud responded successfully. Sensor readings are refreshed every 60 seconds.":"Tuya Cloud отговори успешно. Показанията на сензорите се обновяват на всеки 60 секунди.";
-    setPill("online",currentLanguage==="en"?"CONNECTED":"СВЪРЗАНО");
+    for(const key of ["dzhulyunitsa","malta"]){const rows=payload.devices?.[key];if(Array.isArray(rows))tuyaRenderDevice(key,rows);}
+    setStatus((currentLanguage==="en"?"Tuya connected · ":"Tuya свързан · ")+updated,"#28de8b");
+    if(stamp)stamp.textContent=(currentLanguage==="en"?"Last update: ":"Последно обновяване: ")+updated;
   }catch(error){
-    if(stamp)stamp.textContent=currentLanguage==="en"?"CONNECTION ERROR":"ГРЕШКА ВЪВ ВРЪЗКАТА";
-    if(message)message.textContent=(currentLanguage==="en"?"Tuya request failed: ":"Грешка при заявка към Tuya: ")+String(error.message||error);
-    setPill("error",currentLanguage==="en"?"CONNECTION ERROR":"ГРЕШКА");
-    tuyaSensorConfig.forEach(d=>tuyaSetState(d.key,"error","● LAST DATA / ERROR"));
+    setStatus((currentLanguage==="en"?"Tuya connection error: ":"Грешка във връзката с Tuya: ")+String(error.message||error),"#ff963d");
+    if(stamp)stamp.textContent=currentLanguage==="en"?"Last valid values retained":"Запазени са последните валидни показания";
     console.error("Tuya refresh failed:",error);
   }finally{tuyaRefreshInFlight=false;}
 }
 document.getElementById("tuya-refresh")?.addEventListener("click",refreshTuyaDevices);
+document.getElementById("tuya-settings")?.addEventListener("click",()=>{
+  alert(currentLanguage==="en"
+    ?"Configure TUYA_ACCESS_ID, TUYA_ACCESS_SECRET, TUYA_DEVICE_ID and TUYA_MALTA_DEVICE_ID as Cloudflare Worker secrets. Then set window.MILCHO_HUB_TUYA_API_URL in index.html to the Worker /api/devices endpoint."
+    :"Настрой TUYA_ACCESS_ID, TUYA_ACCESS_SECRET, TUYA_DEVICE_ID и TUYA_MALTA_DEVICE_ID като Cloudflare Worker secrets. След това задай window.MILCHO_HUB_TUYA_API_URL в index.html към Worker адреса /api/devices.");
+});
 document.querySelector('[data-page="devices"]')?.addEventListener("click",refreshTuyaDevices);
 setInterval(()=>{if(document.getElementById("devices")?.classList.contains("active"))refreshTuyaDevices();},60000);
