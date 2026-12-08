@@ -15,55 +15,51 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="system-title">ЕЛЕКТРОЕНЕРГИЙНА СИСТЕМА НА БЪЛГАРИЯ</div>
-  <div class="meta">ЗАРЕЖДАНЕ НА ОПЕРАТИВНИ ДАННИ</div>
+  <div class="system-title">MIK-HUB — ESO / BULGARIA</div>
+  <div class="meta">РЕАЛНО ВРЕМЕ</div>
   <div class="market top-market">IBEX: <b>— €/MWh</b></div>
-  <div class="market top-co2">CO₂ EUA: <b>— €/t</b></div>
+  <div class="market top-co2">CO₂ EUA: <b>— €/tCO₂</b></div>
   <div class="frequency">ЧЕСТОТА: <b>— Hz</b></div>
-  <button id="fullscreenBtn" type="button" aria-label="Цял екран" title="Цял екран">⛶</button>
   <div class="spacer"></div>
   <button id="languageBtn" type="button" aria-label="Смяна на езика">ENGLISH</button>
-  <div class="online"><i></i> CONNECTING</div>
+  <div class="online" hidden><i></i> CONNECTING</div>
   <div id="clock" aria-label="Час">--:--:--</div>
 </header>
 
 <nav class="module-nav" aria-label="Основни информационни центрове">
-  <button class="module active" type="button" data-page="energy" aria-current="page">
-    <span class="module-icon" aria-hidden="true">⚡</span><span class="module-label">ENERGY HUB</span>
-  </button>
-  <button class="module" type="button" data-page="news">
-    <span class="module-icon" aria-hidden="true">📰</span><span class="module-label">NEWS CENTER</span>
-  </button>
-  <button class="module" type="button" data-page="weather">
-    <span class="module-icon" aria-hidden="true">🌤️</span><span class="module-label">WEATHER CENTER</span>
-  </button>
-  <button class="module" type="button" data-page="devices">
-    <span class="module-icon" aria-hidden="true">📱</span><span class="module-label">ЛИЧНИ УСТРОЙСТВА</span>
-  </button>
+  <button class="module active" type="button" data-page="energy" aria-current="page"><span class="module-icon">⚡</span><span class="module-label">ЕНЕРГЕТИКА</span></button>
+  <button class="module" type="button" data-page="news"><span class="module-icon">▤</span><span class="module-label">НОВИНИ</span></button>
+  <button class="module" type="button" data-page="weather"><span class="module-icon">☼</span><span class="module-label">МЕТЕО ЦЕНТЪР</span></button>
+  <button class="module" type="button" data-page="devices"><span class="module-icon">▣</span><span class="module-label">ЛИЧНИ УСТРОЙСТВА</span></button>
 </nav>
 
 <main>
-<section class="page active" id="energy" aria-label="Енергиен хъб">
+<section class="page active" id="energy" aria-label="MIK-HUB Energy">
   <div class="gauges" id="gauges"></div>
-  <div class="dashboard">
-    <div class="left-stack">
-      <section class="panel production"><h2>ПРОИЗВОДСТВО ПО ЦЕНТРАЛИ / ИЗТОЧНИЦИ</h2><div id="production"></div></section></div>
+  <div class="dashboard mik-dashboard">
+    <section class="panel production"><h2>ПРОИЗВОДСТВО ПО ЦЕНТРАЛИ / ИЗТОЧНИЦИ</h2><div id="production"></div></section>
     <div class="middle">
-      <section class="panel chart-panel"><h2>ТОВАР — ЕСО</h2>
-        <div class="chart-title"><b>РЕАЛИЗИРАН ТОВАР — ЕСО</b><small>ИЗЧАКВАНЕ НА ДАННИ ОТ ЕСО</small></div>
+      <section class="panel chart-panel mik-load-panel">
+        <div class="mik-panel-heading"><h2>ТОВАР — ЕСО</h2><span id="load-graph-status">ESO LOAD • LIVE</span></div>
+        <div class="chart-title"><b>РЕАЛИЗИРАН ТОВАР — ЖИВО ЕСО</b><small>ИЗЧАКВАНЕ НА ДАННИ ОТ ЕСО</small></div>
         <div class="chart-wrap"><div>MW</div><svg id="chart" viewBox="0 0 650 190" role="img" aria-label="Графика на товара от ЕСО"></svg></div>
+        <div class="mik-chart-legend"><span><i class="actual-line"></i> РЕАЛИЗИРАН</span><span><i class="forecast-line"></i> ПРОГНОЗА</span></div>
       </section>
-      <section class="panel flows"><h2>ТРАНСГРАНИЧНИ ПОТОЦИ (MW)</h2><h3>ТРАНСГРАНИЧНИ ПОТОЦИ</h3><div id="flows"></div></section>
+      <section class="panel flows"><h2>ТРАНСГРАНИЧНИ ПОТОЦИ (MW)</h2><div id="flows"></div></section>
     </div>
-    <div class="right">
-      <section class="panel tpp2-live">
-        <div class="tpp2-panel-head"><div class="tpp2-plant-mark">МЕ2</div><div class="tpp2-heading-copy"><span class="tpp2-eyebrow">POWER GENERATION · OFFICIAL DATA</span><h2>ТЕЦ „МАРИЦА ИЗТОК 2“</h2><p>МОМЕНТНА МОЩНОСТ ПО ЕНЕРГОБЛОКОВЕ</p></div><div class="tpp2-live-indicator"><i></i> 60 SEC</div></div>
-        
-        <div class="tpp2-frame"><iframe id="tpp2OfficialFrame" title="Официални данни в реално време — ТЕЦ Марица изток 2" src="https://www.tpp2.com/realtimedataouter.php?lang=bg" loading="eager" scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <section class="panel right mik-right-panel">
+      <div class="npp" id="npp">
+        <h2>АЕЦ КОЗЛОДУЙ — БЛОК 5 / БЛОК 6</h2>
+        <div class="unit npp-unit"><b>БЛОК 5</b><strong class="blue">— MW</strong><small>● ИЗЧАКВАНЕ</small></div>
+        <div class="unit npp-unit"><b>БЛОК 6</b><strong class="green">— MW</strong><small>● ИЗЧАКВАНЕ</small></div>
+        <div class="total"><b>ОБЩО АЕЦ КОЗЛОДУЙ</b><strong>— MW</strong></div>
+      </div>
+      <section class="tpp2-live">
+        <div class="tpp2-panel-head"><div class="tpp2-heading-copy"><span class="tpp2-eyebrow">OFFICIAL LIVE DATA</span><h2>ТЕЦ МАРИЦА ИЗТОК 2 — ВСИЧКИ БЛОКОВЕ</h2></div><span class="tpp2-status" id="tpp2DataStatus">● ИЗЧАКВАНЕ</span></div>
+        <div class="tpp2-unit-grid" id="tpp2Blocks"></div>
+        <div class="tpp2-total-row"><strong id="tpp2Total">ОБЩО: — MW</strong><small id="tpp2Updated">—</small></div>
       </section>
-      <section class="panel ibex-live"><div class="market">IBEX: <b>— €/MWh</b></div></section>
-      <section class="panel co2-live"><div class="co2-heading">ЦЕНА НА ЕМИСИОННИТЕ ПРАВА CO₂ (EU ETS / EUA)</div><div class="co2-price" id="co2-price">— <span>€/tCO₂</span></div><div class="co2-meta" id="co2-meta">Изчакване на дневна котировка…</div><a href="https://tradingeconomics.com/commodity/carbon" target="_blank" rel="noopener noreferrer">Източник: Trading Economics · EU Carbon Permits</a></section>
-    </div>
+    </section>
   </div>
 </section>
 
@@ -145,29 +141,36 @@
 </section>
 
 <section class="page devices-page" id="devices">
-  <div class="module-heading devices-heading">
-    <span>📱</span><div><h1>ЛИЧНИ УСТРОЙСТВА</h1><p>Tuya Cloud · Мониторинг на температура, влажност и батерия</p></div>
-    <div class="devices-toolbar"><span id="tuya-updated" class="device-updated">ИЗЧАКВАНЕ НА ВРЪЗКА</span><button type="button" id="tuya-refresh">↻ ОБНОВИ</button></div>
+  <div class="devices-shell">
+    <header class="devices-header"><div class="devices-cyan-line"></div><h1>ЛИЧНИ УСТРОЙСТВА</h1><p>Мониторинг на Tuya сензори · автоматично обновяване на 60 секунди</p></header>
+    <div class="devices-actions">
+      <span id="devices-status">Изчакване на Tuya връзка…</span>
+      <div class="devices-action-buttons">
+        <button type="button" id="tuya-settings">⚙ НАСТРОЙКИ TUYA</button>
+        <button type="button" id="tuya-refresh">↻ ОБНОВИ СЕГА</button>
+      </div>
+    </div>
+    <div class="devices-cards">
+      <article class="tuya-card" data-device-card="dzhulyunitsa">
+        <div class="tuya-card-accent"></div><h2>ДЖУЛЮНИЦА · TUYA SENSOR</h2><p>Температура / влажност / батерия</p>
+        <div class="tuya-values">
+          <div class="tuya-value-row"><span>Температура</span><strong id="tuya-temp-dzhulyunitsa">—</strong></div>
+          <div class="tuya-value-row"><span>Влажност</span><strong id="tuya-humidity-dzhulyunitsa">—</strong></div>
+          <div class="tuya-value-row"><span>Батерия</span><strong id="tuya-battery-dzhulyunitsa">—</strong></div>
+        </div>
+      </article>
+      <article class="tuya-card" data-device-card="malta">
+        <div class="tuya-card-accent malta-accent"></div><h2>МАЛТА · TUYA SENSOR</h2><p>Температура / влажност / батерия</p>
+        <div class="tuya-values">
+          <div class="tuya-value-row"><span>Температура</span><strong id="tuya-temp-malta">—</strong></div>
+          <div class="tuya-value-row"><span>Влажност</span><strong id="tuya-humidity-malta">—</strong></div>
+          <div class="tuya-value-row"><span>Батерия</span><strong id="tuya-battery-malta">—</strong></div>
+        </div>
+      </article>
+    </div>
+    <p class="devices-footer-note">Данните се запазват като последни валидни показания при временна загуба на връзка.</p>
+    <p class="devices-updated-note" id="tuya-updated">—</p>
   </div>
-  <div class="device-grid">
-    <article class="device-card" data-device-card="dzhulyunitsa">
-      <div class="device-accent"></div>
-      <div class="device-card-head"><div><span class="device-location">БЪЛГАРИЯ</span><h2>ДЖУЛЮНИЦА</h2><p>TH01CB3S · TUYA SENSOR</p></div><span class="device-state waiting" id="tuya-status-dzhulyunitsa">● ИЗЧАКВАНЕ</span></div>
-      <div class="device-reading"><span class="device-symbol">🌡</span><div><strong id="tuya-temp-dzhulyunitsa">—.-°C</strong><small>ТЕМПЕРАТУРА</small></div></div>
-      <div class="device-metrics"><div><span>ВЛАЖНОСТ</span><b id="tuya-humidity-dzhulyunitsa">—%</b></div><div><span>БАТЕРИЯ</span><b id="tuya-battery-dzhulyunitsa">—</b></div><div><span>ПОСЛЕДНО ОБНОВЯВАНЕ</span><b id="tuya-time-dzhulyunitsa">—</b></div></div>
-    </article>
-    <article class="device-card" data-device-card="malta">
-      <div class="device-accent malta-accent"></div>
-      <div class="device-card-head"><div><span class="device-location">MALTA</span><h2>МАЛТА</h2><p>TUYA CLOUD SENSOR</p></div><span class="device-state waiting" id="tuya-status-malta">● ИЗЧАКВАНЕ</span></div>
-      <div class="device-reading"><span class="device-symbol">🌡</span><div><strong id="tuya-temp-malta">—.-°C</strong><small>ТЕМПЕРАТУРА</small></div></div>
-      <div class="device-metrics"><div><span>ВЛАЖНОСТ</span><b id="tuya-humidity-malta">—%</b></div><div><span>БАТЕРИЯ</span><b id="tuya-battery-malta">—</b></div><div><span>ПОСЛЕДНО ОБНОВЯВАНЕ</span><b id="tuya-time-malta">—</b></div></div>
-    </article>
-  </div>
-  <div class="device-connection-panel">
-    <div><b>ВРЪЗКА С TUYA CLOUD</b><p id="tuya-connection-message">Защитеният Cloudflare Worker трябва да бъде конфигуриран с Tuya API credentials. Тайните ключове не се съхраняват в GitHub Pages.</p></div>
-    <span id="tuya-connection-state" class="connection-pill waiting">НЕ Е КОНФИГУРИРАНО</span>
-  </div>
-  <div class="device-source-note">Автоматично обновяване на 60 секунди · Последните валидни показания се запазват на екрана при временна загуба на връзка.</div>
 </section>
 </main>
 
@@ -179,7 +182,7 @@
   // Set this to the deployed Cloudflare Worker URL ending in /api/devices.
   window.MILCHO_HUB_TUYA_API_URL = "";
 </script>
-<script src="app.js?v=tuya-devices-20261208-1"></script>
+<script src="app.js?v=mik-hub-faithful-20261208-1"></script>
 <script src="./pwa.js?v=1"></script>
 </body>
 </html>
