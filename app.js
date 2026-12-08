@@ -37,7 +37,7 @@ const gaugeDefs = [
   {key:"net",label:"ВНОС / ИЗНОС",min:-4000,max:4000,marks:["-4k","-2k","0","2k","4k"]},
   {key:"bess",label:"ССЕЕ + ПОМПИ",min:-5000,max:5000,marks:["-5k","-2.5k","0","2.5k","5k"]},
   {key:"thermal",label:"ТЕЦ",min:0,max:6500,marks:["0","1.625k","3.25k","4.875k","6.5k"]},
-  {key:"hydro",label:"ВЕЦ + МАЛКИ ВЕЦ",min:0,max:3500,marks:["0","875","1.75k","2.625k","3.5k"]},
+  {key:"hydro",label:"ВЕЦ + МАЛКИ ВЕЦ",min:0,max:3500,marks:["0","0.875k","1.75k","2.625k","3.5k"]},
   {key:"renew",label:"ВЕИ",min:0,max:10000,marks:["0","2.5k","5k","7.5k","10k"]}
 ];
 const productionDefs = [["Кондензационни ТЕЦ","Кондензационни ТЕЦ"],["Топлофикационни ТЕЦ","Топлофикационни ТЕЦ"],["Заводски ТЕЦ","Заводски ТЕЦ"],["ВЕЦ","ВЕЦ"],["Малки ВЕЦ","Малки ВЕЦ"],["ВяЕЦ","ВяЕЦ"],["ФЕЦ","ФЕЦ"],["Био ЕЦ","Био ЕЦ"],["ССЕЕ","ССЕЕ"],["Помпи ПАВЕЦ","Помпи"]];
@@ -133,6 +133,7 @@ async function cycle(){
     if(pts.length>=2){state.loadSeries=pts;renderChart(pts);}
     render();
     renderTpp2Blocks();
+    applyLanguage();
     if(v.frequency!=null)$(".frequency b").textContent=fmt(v.frequency,2)+" Hz";
     $(".frequency").title=(src.frequency?.provider||"ЕСО frequency endpoint")+" · snapshot: "+(snapshot.updated_at||"—");
     if(v.ibex!=null){document.querySelectorAll(".top-market b").forEach(el=>el.textContent=fmt(v.ibex,2)+" €/MWh");}
@@ -185,12 +186,12 @@ function renderTpp2Blocks(){
   const data=state.tpp2||{};
   const values=tpp2BlockData.map((b,i)=>({name:b.name,value:num(data["block"+(i+1)])}));
   const valid=values.filter(x=>x.value!==null);
-  grid.innerHTML=values.map(x=>`<div class="tpp2-unit"><span>БЛОК ${x.name}</span><strong class="${x.value!==null&&x.value>0?"live":""}">${x.value===null?"— MW":fmt(x.value,1)+" MW"}</strong></div>`).join("");
+  grid.innerHTML=values.map(x=>`<div class="tpp2-unit"><span>${currentLanguage==="en"?"UNIT":"БЛОК"} ${x.name}</span><strong class="${x.value!==null&&x.value>0?"live":""}">${x.value===null?"— MW":fmt(x.value,1)+" MW"}</strong></div>`).join("");
   const complete=data.complete===true||valid.length===8;
   const sum=num(data.total_mw)??valid.reduce((acc,x)=>acc+(x.value||0),0);
-  total.textContent=(complete?"ОБЩО: ":"ОБЩО (ЧАСТИЧНО): ")+(valid.length?fmt(sum,1)+" MW":"— MW");
+  total.textContent=(currentLanguage==="en"?(complete?"TOTAL: ":"TOTAL (PARTIAL): "):(complete?"ОБЩО: ":"ОБЩО (ЧАСТИЧНО): "))+(valid.length?fmt(sum,1)+" MW":"— MW");
   if(status)status.textContent=data.error?(valid.length?"● LAST VALID / ERROR":"● NO DATA"):complete?"● LIVE":valid.length?"● PARTIAL":"● ИЗЧАКВАНЕ";
-  if(updated)updated.textContent=data.received_at?"Обновено: "+data.received_at:"—";
+  if(updated)updated.textContent=data.received_at?(currentLanguage==="en"?"Updated: ":"Обновено: ")+data.received_at:"—";
 }
 renderGauges();renderProduction();renderFlows();applyLanguage();
 function refreshOfficialTpp2Frame(){
@@ -203,7 +204,7 @@ function refreshOfficialTpp2Frame(){
 
 function tick(){$("#clock").textContent=new Date().toLocaleTimeString("bg-BG",{hour12:false});}tick();setInterval(tick,1000);
 document.querySelectorAll(".module").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".module").forEach(b=>b.classList.toggle("active",b===btn));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===btn.dataset.page));}));
-$("#languageBtn").addEventListener("click",()=>{currentLanguage=currentLanguage==="bg"?"en":"bg";applyLanguage();});
+$("#languageBtn").addEventListener("click",()=>{currentLanguage=currentLanguage==="bg"?"en":"bg";render();renderTpp2Blocks();applyLanguage();if(document.getElementById("devices")?.classList.contains("active"))refreshTuyaDevices();});
 cycle();setInterval(cycle,10000);
 /* All ESO operational values now come from the Python collector snapshot. */
 
