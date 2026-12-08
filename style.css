@@ -1415,3 +1415,43 @@ footer b{color:#d5e7ec;letter-spacing:1px}
   .module-heading>span{width:42px;height:42px;flex-basis:42px}
   footer{font-size:8px;gap:8px}
 }
+
+
+/* Personal Devices — Tuya Cloud sensor dashboard */
+.devices-page{min-height:65vh;padding:clamp(20px,3vw,34px);background:var(--panel);border:1px solid var(--line);border-radius:3px}
+.devices-heading{align-items:center;gap:16px}
+.devices-heading>div:nth-child(2){min-width:0;flex:1}
+.devices-toolbar{display:flex;align-items:center;gap:10px}
+.devices-toolbar button{border:1px solid #2b6878;background:#123b49;color:#eaf5f7;padding:10px 15px;font-size:10px;font-weight:800;letter-spacing:.35px;cursor:pointer}
+.devices-toolbar button:hover{background:#176177}
+.device-updated{font-size:9px;color:var(--muted);font-weight:800;white-space:nowrap}
+.device-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.device-card{position:relative;overflow:hidden;min-width:0;padding:0 16px 16px;background:#0b2029;border:1px solid #31515c;border-radius:4px}
+.device-accent{height:4px;margin:0 -16px 15px;background:#45d6a0}
+.device-accent.malta-accent{background:#f5b84b}
+.device-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.device-location{font-size:9px;letter-spacing:1px;color:#45d6a0;font-weight:900}
+.device-card:nth-child(2) .device-location{color:#f5b84b}
+.device-card-head h2{margin:4px 0;color:#edf4f6;font-size:19px;letter-spacing:.35px}
+.device-card-head p{margin:0;color:#91aab3;font-size:10px;font-weight:700;letter-spacing:.4px}
+.device-state{display:inline-flex;align-items:center;white-space:nowrap;padding:6px 8px;border:1px solid #31515c;background:#102832;color:#91aab3;font-size:9px;font-weight:900}
+.device-state.online{border-color:#176d52;color:#16d49a}
+.device-state.error{border-color:#754a34;color:#ff9b35}
+.device-state.waiting{color:#91aab3}
+.device-reading{display:flex;align-items:center;gap:16px;margin:20px 0;padding:16px;background:#102b35;border:1px solid #294954}
+.device-symbol{font-size:32px}
+.device-reading strong{display:block;color:#fff;font:800 clamp(28px,3vw,40px) Consolas,monospace}
+.device-reading small{display:block;margin-top:4px;color:#91aab3;font-size:9px;font-weight:800;letter-spacing:.7px}
+.device-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.device-metrics>div{min-width:0;padding:11px 9px;background:#102832;border:1px solid #294954}
+.device-metrics span{display:block;min-height:23px;color:#91aab3;font-size:8px;font-weight:800;line-height:1.35}
+.device-metrics b{display:block;margin-top:5px;color:#eaf5f7;font:700 15px Consolas,monospace;overflow-wrap:anywhere}
+.device-connection-panel{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:16px;padding:14px 16px;background:#102b35;border:1px solid #294954}
+.device-connection-panel b{color:#66d9ef;font-size:10px;letter-spacing:.5px}
+.device-connection-panel p{margin:6px 0 0;color:#91aab3;font-size:11px;line-height:1.55}
+.connection-pill{flex:none;padding:7px 10px;border:1px solid #31515c;color:#91aab3;font-size:9px;font-weight:900;white-space:nowrap}
+.connection-pill.online{border-color:#176d52;color:#16d49a}
+.connection-pill.error{border-color:#754a34;color:#ff9b35}
+.device-source-note{margin-top:12px;color:#91aab3;font-size:9px;text-align:right}
+@media(max-width:850px){.device-grid{grid-template-columns:1fr}.devices-heading{flex-wrap:wrap}.devices-toolbar{width:100%;justify-content:space-between}}
+@media(max-width:520px){.devices-page{padding:16px 10px}.device-card{padding:0 11px 12px}.device-accent{margin-left:-11px;margin-right:-11px}.device-metrics{grid-template-columns:1fr 1fr}.device-metrics>div:last-child{grid-column:1/-1}.device-connection-panel{align-items:flex-start;flex-direction:column}.device-updated{font-size:8px}}
