@@ -413,6 +413,25 @@ def run():
         result["tpp2"]=data
     for name,fn in [("eso_generation",generation),("eso_flows",flows),("eso_load",load),("frequency",frequency),("ibex",ibex),("co2_eua",co2),("kozloduy",npp),("tpp2",tpp2)]:
         source(name,fn)
+    # Retain last successful plant readings when an optional source is temporarily unavailable.
+    if not result.get("tpp2") or "error" in result.get("tpp2", {}):
+        try:
+            with open("data.json", "r", encoding="utf-8") as previous_file:
+                previous=json.load(previous_file)
+            if not result.get("tpp2") and previous.get("tpp2"):
+                result["tpp2"]=dict(previous["tpp2"])
+                result["tpp2"]["error"]=result["sources"].get("tpp2",{}).get("error","TPP2 refresh failed")
+        except Exception:
+            pass
+    if "block5" not in result["values"] or "block6" not in result["values"]:
+        try:
+            with open("data.json", "r", encoding="utf-8") as previous_file:
+                previous=json.load(previous_file)
+            for key in ("block5","block6"):
+                if key not in result["values"] and key in previous.get("values",{}):
+                    result["values"][key]=previous["values"][key]
+        except Exception:
+            pass
     result["sources"]["eso_generation"]["provider"]="ЕСО оперативна страница Chromium; резервен ЕСО API / валидирано огледало"
     result["sources"]["eso_flows"]["provider"]="ЕСО SCADA API; Chromium hard-refresh fallback; валидирано огледало"
     result["sources"]["eso_load"]["provider"]="ЕСО last24load за текущ товар (при достъпност); външно огледало за 24h серия и резервен товар"
