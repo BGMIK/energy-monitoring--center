@@ -372,11 +372,11 @@ def run():
         for row in parser.rows:
             joined=" ".join(row)
             for i in range(1,9):
-                patterns=(rf"(?:енергоблок|блок|бл\\.?|тг)\\s*0?{i}(?!\\d)",rf"\\b0?{i}\\s*(?:блок|енергоблок)\\b")
+                patterns=(rf"(?:енергоблок|блок|бл\.?|тг)\s*0?{i}(?!\d)",rf"\b0?{i}\s*(?:блок|енергоблок)\b")
                 if any(re.search(pattern,joined,re.I) for pattern in patterns):
                     nums=[]
                     for cell in row:
-                        for token in re.findall(r"(?<![\\w])\\d{1,4}(?:[.,]\\d+)?",cell):
+                        for token in re.findall(r"(?<![\w])\d{1,4}(?:[.,]\d+)?",cell):
                             x=number(token)
                             if x is not None and 0<=x<=300:nums.append(x)
                     if nums:data[f"block{i}"]=nums[-1]
@@ -387,18 +387,18 @@ def run():
                 if "mw" not in label and "мвт" not in label:continue
                 nums=[]
                 for cell in row:
-                    for token in re.findall(r"(?<![\\w])\\d{1,4}(?:[.,]\\d+)?",cell):
+                    for token in re.findall(r"(?<![\w])\d{1,4}(?:[.,]\d+)?",cell):
                         x=number(token)
                         if x is not None and 0<=x<=300:nums.append(x)
                 if len(nums)>=8:
                     for i,x in enumerate(nums[-8:],1):data[f"block{i}"]=x
                     break
-        page_text=re.sub(r"<script\\b.*?</script>|<style\\b.*?</style>"," ",dom,flags=re.I|re.S)
+        page_text=re.sub(r"<script\b.*?</script>|<style\b.*?</style>"," ",dom,flags=re.I|re.S)
         page_text=html.unescape(re.sub(r"<[^>]+>"," ",page_text))
-        page_text=re.sub(r"\\s+"," ",page_text)
+        page_text=re.sub(r"\s+"," ",page_text)
         for i in range(1,9):
             if data[f"block{i}"] is not None:continue
-            patterns=(rf"(?:Енергоблок|Блок|Бл\\.?|ТГ)\\s*0?{i}\\D{{0,90}}?([0-9][0-9\\s.,]*)\\s*(?:MW|МВт)",rf"(?:MW|МВт)\\D{{0,40}}?(?:Енергоблок|Блок|Бл\\.?|ТГ)\\s*0?{i}\\D{{0,30}}?([0-9][0-9\\s.,]*)")
+            patterns=(rf"(?:Енергоблок|Блок|Бл\.?|ТГ)\s*0?{i}\D{{0,90}}?([0-9][0-9\s.,]*)\s*(?:MW|МВт)",rf"(?:MW|МВт)\D{{0,40}}?(?:Енергоблок|Блок|Бл\.?|ТГ)\s*0?{i}\D{{0,30}}?([0-9][0-9\s.,]*)")
             for pattern in patterns:
                 match=re.search(pattern,page_text,re.I)
                 if match:
