@@ -235,8 +235,8 @@ function renderThermalUnitBars(chartId,totalId,units){
 /* Weather forecast for Sofia and Dzhulyunitsa — Open-Meteo, no API key */
 const weatherPlaces=[
   {id:"weather-sofia",lat:42.6977,lon:23.3219,timezone:"Europe/Sofia"},
-  {id:"weather-dzhulyunitsa",lat:43.13668,lon:25.90033,timezone:"Europe/Sofia"},
-  {id:"weather-marsaxlokk",lat:35.8417,lon:14.5445,timezone:"Europe/Malta"}
+  {id:"weather-dzhulyunitsa",lat:43.13759,lon:25.90196,timezone:"Europe/Sofia"},
+  {id:"weather-marsaxlokk",lat:35.84214,lon:14.54296,timezone:"Europe/Malta"}
 ];
 function weatherDescription(code){
   if(code===0)return ["☀️","Ясно"];
