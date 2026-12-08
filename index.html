@@ -144,8 +144,30 @@
   </section>
 </section>
 
-<section class="page placeholder" id="devices">
-  <div class="module-heading"><span>📱</span><div><h1>ЛИЧНИ УСТРОЙСТВА</h1><p>Управление и мониторинг на лични устройства</p></div></div>
+<section class="page devices-page" id="devices">
+  <div class="module-heading devices-heading">
+    <span>📱</span><div><h1>ЛИЧНИ УСТРОЙСТВА</h1><p>Tuya Cloud · Мониторинг на температура, влажност и батерия</p></div>
+    <div class="devices-toolbar"><span id="tuya-updated" class="device-updated">ИЗЧАКВАНЕ НА ВРЪЗКА</span><button type="button" id="tuya-refresh">↻ ОБНОВИ</button></div>
+  </div>
+  <div class="device-grid">
+    <article class="device-card" data-device-card="dzhulyunitsa">
+      <div class="device-accent"></div>
+      <div class="device-card-head"><div><span class="device-location">БЪЛГАРИЯ</span><h2>ДЖУЛЮНИЦА</h2><p>TH01CB3S · TUYA SENSOR</p></div><span class="device-state waiting" id="tuya-status-dzhulyunitsa">● ИЗЧАКВАНЕ</span></div>
+      <div class="device-reading"><span class="device-symbol">🌡</span><div><strong id="tuya-temp-dzhulyunitsa">—.-°C</strong><small>ТЕМПЕРАТУРА</small></div></div>
+      <div class="device-metrics"><div><span>ВЛАЖНОСТ</span><b id="tuya-humidity-dzhulyunitsa">—%</b></div><div><span>БАТЕРИЯ</span><b id="tuya-battery-dzhulyunitsa">—</b></div><div><span>ПОСЛЕДНО ОБНОВЯВАНЕ</span><b id="tuya-time-dzhulyunitsa">—</b></div></div>
+    </article>
+    <article class="device-card" data-device-card="malta">
+      <div class="device-accent malta-accent"></div>
+      <div class="device-card-head"><div><span class="device-location">MALTA</span><h2>МАЛТА</h2><p>TUYA CLOUD SENSOR</p></div><span class="device-state waiting" id="tuya-status-malta">● ИЗЧАКВАНЕ</span></div>
+      <div class="device-reading"><span class="device-symbol">🌡</span><div><strong id="tuya-temp-malta">—.-°C</strong><small>ТЕМПЕРАТУРА</small></div></div>
+      <div class="device-metrics"><div><span>ВЛАЖНОСТ</span><b id="tuya-humidity-malta">—%</b></div><div><span>БАТЕРИЯ</span><b id="tuya-battery-malta">—</b></div><div><span>ПОСЛЕДНО ОБНОВЯВАНЕ</span><b id="tuya-time-malta">—</b></div></div>
+    </article>
+  </div>
+  <div class="device-connection-panel">
+    <div><b>ВРЪЗКА С TUYA CLOUD</b><p id="tuya-connection-message">Защитеният Cloudflare Worker трябва да бъде конфигуриран с Tuya API credentials. Тайните ключове не се съхраняват в GitHub Pages.</p></div>
+    <span id="tuya-connection-state" class="connection-pill waiting">НЕ Е КОНФИГУРИРАНО</span>
+  </div>
+  <div class="device-source-note">Автоматично обновяване на 60 секунди · Последните валидни показания се запазват на екрана при временна загуба на връзка.</div>
 </section>
 </main>
 
@@ -153,7 +175,11 @@
   <b>MILCHO HUB</b><span>ЛИЧЕН ИНФОРМАЦИОНЕН ЦЕНТЪР</span>
   <span class="warning">ДЕМО ИНТЕРФЕЙС · НЕ Е ЗА ОПЕРАТИВНИ РЕШЕНИЯ</span>
 </footer>
-<script src="app.js?v=aleko-live-fix-20261125-1"></script>
+<script>
+  // Set this to the deployed Cloudflare Worker URL ending in /api/devices.
+  window.MILCHO_HUB_TUYA_API_URL = "";
+</script>
+<script src="app.js?v=tuya-devices-20261208-1"></script>
 <script src="./pwa.js?v=1"></script>
 </body>
 </html>
