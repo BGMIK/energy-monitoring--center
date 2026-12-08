@@ -1455,3 +1455,118 @@ footer b{color:#d5e7ec;letter-spacing:1px}
 .device-source-note{margin-top:12px;color:#91aab3;font-size:9px;text-align:right}
 @media(max-width:850px){.device-grid{grid-template-columns:1fr}.devices-heading{flex-wrap:wrap}.devices-toolbar{width:100%;justify-content:space-between}}
 @media(max-width:520px){.devices-page{padding:16px 10px}.device-card{padding:0 11px 12px}.device-accent{margin-left:-11px;margin-right:-11px}.device-metrics{grid-template-columns:1fr 1fr}.device-metrics>div:last-child{grid-column:1/-1}.device-connection-panel{align-items:flex-start;flex-direction:column}.device-updated{font-size:8px}}
+
+
+/* MIK-HUB faithful control-room port — visual tokens from MIK_HUB.pyw */
+:root{--bg:#07141b;--panel:#10232d;--panel2:#112a34;--line:#2a4652;--text:#eaf4f7;--muted:#7f9aa5;--cyan:#2bc7f0;--green:#28de8b;--orange:#ff963d;--blue:#438dff;--purple:#b77cff;--red:#ff525d}
+html,body{background:var(--bg);color:var(--text);font-family:"Segoe UI",Arial,sans-serif}
+body{padding:0 8px 10px}
+.topbar{height:76px;min-height:76px;display:flex;align-items:center;gap:0;padding:0 22px;background:#081a22;border:0;white-space:nowrap}
+.system-title{font-size:16px;letter-spacing:0;font-weight:700;color:var(--text)}
+.meta{font-size:10px;color:var(--text);margin-left:18px}
+.market{font-size:10px;font-weight:700;margin-left:18px;color:var(--orange)}
+.market b{color:var(--orange)}
+.top-co2{color:var(--green);margin-left:10px}
+.top-co2 b{color:var(--green)}
+.frequency{font-size:12px;margin-left:18px;color:var(--text)}
+.frequency b{color:var(--text)}
+.topbar button{margin-left:10px;background:#173642;border:0;border-radius:0;padding:4px 9px;font-size:9px}
+.topbar .spacer{flex:1}
+#clock{font:700 16px Consolas,monospace;color:var(--green);margin-left:16px}
+.online[hidden]{display:none!important}
+.module-nav{height:54px;display:flex;gap:3px;padding:4px 0 0;background:#0b202a;border:0;margin:5px 0 0}
+.module{flex:1;min-height:44px;border:1px solid #244a57;border-radius:0;background:#173642;color:#fff;padding:7px 8px;font-size:11px;letter-spacing:0;font-weight:700}
+.module:hover{background:#1b718a;border-color:#3ccbe5}
+.module.active{background:#126078;border-color:#3ccbe5;box-shadow:none;color:#fff}
+.module-icon{font-size:16px}
+main{padding-top:5px}
+.gauges{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin:0 0 5px}
+.gauge-card{min-width:0;background:var(--panel);border:0;border-right:1px solid var(--line);padding:4px 2px 6px}
+.gauge-card h3{font-size:clamp(10px,.72vw,14px);margin:2px 0 0;white-space:normal;line-height:1.2}
+.gauge-svg{width:min(100%,205px);height:auto;max-height:190px;margin:0 auto}
+.gauge-value{font:700 clamp(15px,1.1vw,22px) Consolas,monospace;margin-top:-3px}
+.gauge-unit{font-size:9px}
+.mik-dashboard{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,12fr) minmax(0,14fr);gap:5px;align-items:stretch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:0;min-width:0;padding:0 7px 7px}
+.panel h2{font-size:12px;font-weight:700;margin:0;padding:9px 6px 5px;color:var(--text)}
+.production{padding:0 6px 6px}
+.production h2{padding:9px 6px 7px}
+.production-row{height:35px;min-height:35px;margin:1px 0;padding:0 8px;background:#112a34;border:0;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:clamp(10px,.78vw,12px);font-weight:700}
+.production-row span{color:var(--text);min-width:0}
+.production-row strong{font:700 10px Consolas,monospace;white-space:nowrap;color:var(--text)}
+.middle{display:flex;flex-direction:column;gap:4px;min-width:0}
+.mik-load-panel{height:235px;min-height:235px;padding:0 5px 5px;overflow:hidden}
+.mik-panel-heading{height:28px;display:flex;align-items:center;justify-content:space-between;background:#dceeff;padding:0 8px;margin:0 -5px}
+.mik-panel-heading h2{font-size:12px;color:#0d4c8a;padding:0}
+.mik-panel-heading span{font:700 8px Consolas,monospace;color:#0d4c8a}
+.chart-title{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 4px 0}
+.chart-title b{font-size:10px;color:#0d4c8a}
+.chart-title small{font-size:8px;color:#0d4c8a}
+.chart-wrap{display:flex;align-items:stretch;gap:3px;background:#f5f7f8;padding:0 3px;height:145px;border:1px solid var(--line)}
+.chart-wrap>div{font:700 9px "Segoe UI",sans-serif;color:#49616b;writing-mode:vertical-rl;transform:rotate(180deg);padding:3px}
+.chart-wrap svg{width:100%;height:100%;min-width:0}
+.mik-chart-legend{display:flex;justify-content:flex-end;gap:14px;padding:2px 5px;font-size:8px;font-weight:700;color:#38515a}
+.mik-chart-legend i{display:inline-block;width:18px;border-top:2px solid #0b7285;vertical-align:middle;margin-right:4px}
+.mik-chart-legend .forecast-line{border-top:2px dashed #d46a6a}
+.flows{flex:1;min-height:190px}
+.flows h2{padding:8px 6px 4px}
+#flows{padding:3px 4px 7px}
+.flow-row{display:grid;grid-template-columns:80px minmax(30px,1fr) 48px;align-items:center;gap:5px;min-height:29px;padding:2px 3px;font-size:10px}
+.flow-row>span{font-size:10px;font-weight:700;color:var(--text)}
+.flow-row .track{height:1px;background:var(--line);position:relative;overflow:visible}
+.flow-row .track:after{content:"";position:absolute;left:50%;top:-5px;height:11px;width:1px;background:var(--muted)}
+.flow-row .bar{position:absolute;height:8px;top:-3px;width:0}
+.flow-row .bar.pos{left:50%;background:var(--green)}
+.flow-row .bar.neg{right:50%;background:var(--red)}
+.flow-value{font:700 9px Consolas,monospace;text-align:right}
+.pos-text{color:var(--green)}.neg-text{color:var(--red)}
+.mik-right-panel{padding:0 7px 8px;display:flex;flex-direction:column;gap:8px}
+.npp{padding:0 2px 4px}
+.npp h2{font-size:12px;padding:9px 5px 6px}
+.npp .unit{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;min-height:58px;margin:3px 0;padding:6px 10px;background:#112a34;border:1px solid var(--line)}
+.npp .unit>b{font-size:10px;color:var(--text)}
+.npp .unit>strong{grid-column:2;grid-row:1/3;font:700 18px Consolas,monospace}
+.npp .unit>small{font-size:8px;color:var(--muted)}
+.npp .unit .blue{color:var(--blue)}.npp .unit .green{color:var(--green)}
+.npp .total{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:#102d38;border:1px solid #1d5362}
+.npp .total>b{font-size:9px;color:var(--text)}
+.npp .total>strong{font:700 15px Consolas,monospace;color:var(--green)}
+.tpp2-live{flex:1;min-height:0;padding:0 6px 6px;background:#102d38;border:1px solid #1d5362;display:flex;flex-direction:column}
+.tpp2-panel-head{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 3px}
+.tpp2-eyebrow{display:block;color:var(--muted);font:700 7px "Segoe UI",sans-serif;letter-spacing:.5px}
+.tpp2-heading-copy h2{font-size:11px;color:#66d9ef;padding:2px 0;margin:0}
+.tpp2-status{font:700 8px Consolas,monospace;color:var(--muted);white-space:nowrap}
+.tpp2-unit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;flex:1}
+.tpp2-unit{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:7px 8px;background:#112a34;border:1px solid var(--line);min-height:38px}
+.tpp2-unit span{font-size:9px;color:var(--muted);font-weight:700}
+.tpp2-unit strong{font:700 12px Consolas,monospace;color:var(--text);white-space:nowrap}
+.tpp2-unit strong.live{color:var(--green)}
+.tpp2-total-row{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:7px 3px 2px}
+.tpp2-total-row strong{font:700 13px Consolas,monospace;color:var(--green)}
+.tpp2-total-row small{font-size:8px;color:var(--muted)}
+.news-page,.weather-page,.devices-page{background:transparent}
+.devices-page{min-height:65vh;padding:14px 18px;background:transparent;border:0}
+.devices-shell{display:flex;flex-direction:column;min-height:60vh}
+.devices-header{background:#102d38;border:1px solid #1d5362;margin-bottom:12px}
+.devices-cyan-line{height:3px;background:var(--cyan)}
+.devices-header h1{font-size:17px;color:#66d9ef;margin:12px 18px 3px}
+.devices-header p{font-size:9px;color:var(--muted);margin:0 18px 12px}
+.devices-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+#devices-status{font-size:9px;font-weight:700;color:var(--orange)}
+.devices-action-buttons{display:flex;gap:6px}
+.devices-action-buttons button{border:0;border-radius:0;background:#173642;color:#fff;padding:7px 14px;font:700 9px "Segoe UI",sans-serif;cursor:pointer}
+.devices-action-buttons button:last-child{background:#126078}
+.devices-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;flex:1}
+.tuya-card{background:#0b202a;border:1px solid #254a57;min-width:0}
+.tuya-card-accent{height:3px;background:#45d6a0}
+.tuya-card-accent.malta-accent{background:#f5b84b}
+.tuya-card h2{background:#102d38;color:var(--text);font-size:12px;margin:0;padding:14px 15px 3px}
+.tuya-card>p{background:#102d38;color:var(--muted);font-size:9px;margin:0;padding:0 15px 12px}
+.tuya-values{padding:2px 12px 12px}
+.tuya-value-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#102d38;border:1px solid #1c3d49;margin:3px 0;padding:9px 10px}
+.tuya-value-row span{font-size:10px;color:var(--muted)}
+.tuya-value-row strong{font:700 14px Consolas,monospace;color:var(--text)}
+.devices-footer-note{font-size:9px;color:var(--muted);margin:10px 0 0}
+.devices-updated-note{font-size:8px;color:var(--muted);margin:4px 0}
+@media(max-width:1100px){.gauges{grid-template-columns:repeat(3,minmax(0,1fr))}.mik-dashboard{grid-template-columns:1fr 1.2fr}.mik-right-panel{grid-column:1/-1}.tpp2-unit-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){body{padding:0 5px 8px}.topbar{height:auto;min-height:76px;flex-wrap:wrap;padding:10px 8px;gap:8px}.system-title{width:100%;font-size:14px}.meta{display:none}.market,.frequency{font-size:10px;margin-left:0}.topbar .spacer{display:none}#clock{margin-left:auto}.module-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:auto}.module{min-height:44px;font-size:9px}.gauges{grid-template-columns:repeat(2,minmax(0,1fr))}.mik-dashboard{display:flex;flex-direction:column}.production{order:1}.middle{order:2}.mik-right-panel{order:3}.mik-load-panel{height:235px}.devices-cards{grid-template-columns:1fr}.devices-actions{align-items:flex-start;flex-direction:column}.devices-action-buttons{width:100%}.devices-action-buttons button{flex:1}.tpp2-unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
