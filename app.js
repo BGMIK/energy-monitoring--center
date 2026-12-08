@@ -30,18 +30,17 @@ function applyLanguage(){
 
 const $ = s => document.querySelector(s);
 const fmt = (n,d=0) => Number(n).toLocaleString("bg-BG",{maximumFractionDigits:d,minimumFractionDigits:d});
-const state = {lastUpdated:null, loadSeries:[], values:{}};
+const state = {lastUpdated:null, loadSeries:[], values:{}, tpp2:null, tuya:{}};
 let cycleInFlight=false;
 const gaugeDefs = [
-  {key:"load",label:"ТОВАР НА РБ",min:0,max:10000,marks:["0","2k","4k","6k","8k","10k"]},
-  {key:"net",label:"ВНОС / ИЗНОС",min:-4000,max:4000,marks:["-4k","-3.5k","-3k","-2.5k","-2k","-1.5k","-1k","-0.5k","0","0.5k","1k","1.5k","2k","2.5k","3k","3.5k","4k"]},
-  {key:"bess",label:"ССЕЕ + ПОМПИ",min:-5000,max:5000,marks:["-5k","-4.5k","-4k","-3.5k","-3k","-2.5k","-2k","-1.5k","-1k","-0.5k","0","0.5k","1k","1.5k","2k","2.5k","3k","3.5k","4k","4.5k","5k"]},
-  {key:"nuclear",label:"АЕЦ",min:0,max:2500,marks:["0","0.5k","1k","1.5k","2k","2.5k"]},
-  {key:"thermal",label:"ТЕЦ",min:0,max:4000,marks:["0","0.5k","1k","1.5k","2k","2.5k","3k","3.5k","4k"]},
-  {key:"hydro",label:"ВЕЦ + МАЛКИ ВЕЦ",min:0,max:3000,marks:["0","0.5k","1k","1.5k","2k","2.5k","3k"]},
-  {key:"renew",label:"ВЕИ",min:0,max:10000,marks:["0","2k","4k","6k","8k","10k"]}
+  {key:"load",label:"ТОВАР НА РБ",min:0,max:10000,marks:["0","2.5k","5k","7.5k","10k"]},
+  {key:"net",label:"ВНОС / ИЗНОС",min:-4000,max:4000,marks:["-4k","-2k","0","2k","4k"]},
+  {key:"bess",label:"ССЕЕ + ПОМПИ",min:-5000,max:5000,marks:["-5k","-2.5k","0","2.5k","5k"]},
+  {key:"thermal",label:"ТЕЦ",min:0,max:6500,marks:["0","1.625k","3.25k","4.875k","6.5k"]},
+  {key:"hydro",label:"ВЕЦ + МАЛКИ ВЕЦ",min:0,max:3500,marks:["0","875","1.75k","2.625k","3.5k"]},
+  {key:"renew",label:"ВЕИ",min:0,max:10000,marks:["0","2.5k","5k","7.5k","10k"]}
 ];
-const productionDefs = [["АЕЦ Козлодуй","АЕЦ"],["Кондензационни ТЕЦ","Кондензационни ТЕЦ"],["Топлофикационни ТЕЦ","Топлофикационни ТЕЦ"],["Заводски ТЕЦ","Заводски ТЕЦ"],["ВЕЦ","ВЕЦ"],["Малки ВЕЦ","Малки ВЕЦ"],["ВяЕЦ","ВяЕЦ"],["ФЕЦ","ФЕЦ"],["Био ЕЦ","Био ЕЦ"],["ССЕЕ","ССЕЕ"],["Помпи ПАВЕЦ","Помпи"]];
+const productionDefs = [["Кондензационни ТЕЦ","Кондензационни ТЕЦ"],["Топлофикационни ТЕЦ","Топлофикационни ТЕЦ"],["Заводски ТЕЦ","Заводски ТЕЦ"],["ВЕЦ","ВЕЦ"],["Малки ВЕЦ","Малки ВЕЦ"],["ВяЕЦ","ВяЕЦ"],["ФЕЦ","ФЕЦ"],["Био ЕЦ","Био ЕЦ"],["ССЕЕ","ССЕЕ"],["Помпи ПАВЕЦ","Помпи"]];
 const countries = [["Сърбия","SR_mw"],["Румъния","RO_mw"],["Турция","TR_mw"],["С. Македония","MK_mw"],["Гърция","GR_mw"]];
 function gaugeSvg(g,v){
   const cx=100,cy=91,r=77;
@@ -74,9 +73,9 @@ function gaugeSvg(g,v){
     <circle cx="100" cy="91" r="5" fill="#e32636"/>
   </svg>`;
 }
-function renderGauges(data={}){$("#gauges").innerHTML=gaugeDefs.map(g=>{const v=data[g.key];return `<article class="gauge-card"><h3>${g.label}</h3>${gaugeSvg(g,v)}<div class="gauge-value">${v==null?"—":fmt(v)}</div><div class="gauge-unit">MW</div></article>`;}).join("")+`<section class="panel npp npp-gauge-slot"><h2>АЕЦ КОЗЛОДУЙ — БЛОК 5 / БЛОК 6</h2><div class="unit"><b>БЛОК 5</b><strong class="blue">— MW</strong><small>СТАТУС НЕПОТВЪРДЕН</small></div><div class="unit"><b>БЛОК 6</b><strong class="green">— MW</strong><small>СТАТУС НЕПОТВЪРДЕН</small></div><div class="total"><b>ОБЩО АЕЦ КОЗЛОДУЙ</b><strong>— MW</strong></div><p class="note">Източникът за данните на блокове 5 и 6 предстои да бъде свързан.</p></section>`;}
+function renderGauges(data={}){$("#gauges").innerHTML=gaugeDefs.map(g=>{const v=data[g.key];return `<article class="gauge-card"><h3>${g.label}</h3>${gaugeSvg(g,v)}<div class="gauge-value">${v==null?"—":fmt(v)}</div><div class="gauge-unit">MW</div></article>`;}).join("");}
 function renderProduction(data={}){$("#production").innerHTML=productionDefs.map(([label,key])=>{const v=data[key];return `<div class="production-row"><span>${label}</span><strong>${v==null?"—":fmt(v)+" MW"}</strong></div>`;}).join("");}
-function renderFlows(data={}){$("#flows").innerHTML=countries.map(([name,key])=>{const v=data[key];const width=v==null?0:Math.min(45,Math.abs(v)/1800*45);return `<div class="flow-row"><span>${name}</span><div class="track"><i class="bar ${v>=0?"pos":"neg"}" style="width:${width}%"></i></div><b class="flow-value ${v>=0?"pos-text":"neg-text"}">${v==null?"—":(v>0?"+":"")+fmt(v)}</b></div>`;}).join("");}
+function renderFlows(data={}){$("#flows").innerHTML=countries.map(([name,key])=>{const v=data[key],width=v==null?0:Math.min(50,Math.abs(v)/3000*50);return `<div class="flow-row"><span>${name}</span><div class="track"><i class="bar ${v>=0?"pos":"neg"}" style="width:${width}%"></i></div><b class="flow-value ${v>=0?"pos-text":"neg-text"}">${v==null?"—":(v>0?"+":"")+fmt(v)}</b></div>`;}).join("");}
 function num(v){if(typeof v==="number"&&Number.isFinite(v))return v;if(typeof v==="string"){const n=Number(v.replace(/\s/g,"").replace(",","."));if(Number.isFinite(n))return n;}return null;}
 function renderChart(points){const svg=$("#chart");if(!points||points.length<2){svg.innerHTML="";return;}const vals=points.map(p=>p.v),lo=Math.min(...vals)-100,hi=Math.max(...vals)+100;const x0=42,x1=620,y0=25,y1=158;let grid="";for(let i=0;i<5;i++){const y=y0+i*(y1-y0)/4,v=hi-(hi-lo)*i/4;grid+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#d4dde0"/><text x="34" y="${y+4}" text-anchor="end" font-size="10" fill="#718087">${Math.round(v)}</text>`;}const coords=vals.map((v,i)=>`${x0+i*(x1-x0)/Math.max(1,vals.length-1)},${y1-(v-lo)/(hi-lo)*(y1-y0)}`).join(" ");let timeLabels="";for(let i=0;i<5;i++){const index=Math.round(i*(points.length-1)/4),stamp=Date.parse(points[index].t);const label=Number.isFinite(stamp)?new Date(stamp).toLocaleTimeString("bg-BG",{timeZone:"Europe/Sofia",hour:"2-digit",minute:"2-digit",hour12:false}):"";const x=x0+i*(x1-x0)/4;timeLabels+=`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y1+4}" stroke="#718087"/><text x="${x}" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#52636a">${label}</text>`;}svg.innerHTML=grid+`<polyline points="${coords}" fill="none" stroke="#087f99" stroke-width="2.5"/>`+timeLabels;}
 function render(){renderGauges(state.values);renderProduction(state.values);renderFlows(state.values);applyLanguage();}
@@ -93,6 +92,7 @@ async function cycle(){
     const names=Object.keys(src);
     const ok=names.filter(k=>src[k]&&src[k].ok).length;
     for(const [name,item] of Object.entries(src)){if(!item.ok)errors.push(name+": "+(item.error||"source error"));}
+    state.tpp2=snapshot.tpp2||null;
     const updated=Date.parse(snapshot.updated_at||"");
     if(Number.isFinite(updated))state.lastUpdated=updated;
     const age=updated?Math.max(0,(Date.now()-updated)/60000):Infinity;
@@ -107,7 +107,6 @@ async function cycle(){
       load:num(v.load),
       net:v.net==null?null:-num(v.net),
       bess:bessNet,
-      nuclear:num(v.nuclear),
       thermal:num(v.thermal),
       hydro:num(v.hydro),
       renew:num(v.renew),
@@ -131,6 +130,7 @@ async function cycle(){
     const pts=(snapshot.series||[]).map(p=>({t:p.t,v:num(p.v)})).filter(p=>p.t&&p.v!=null);
     if(pts.length>=2){state.loadSeries=pts;renderChart(pts);}
     render();
+    renderTpp2Blocks();
     if(v.frequency!=null)$(".frequency b").textContent=fmt(v.frequency,2)+" Hz";
     $(".frequency").title=(src.frequency?.provider||"ЕСО frequency endpoint")+" · snapshot: "+(snapshot.updated_at||"—");
     if(v.ibex!=null){document.querySelectorAll(".market b").forEach(el=>el.textContent=fmt(v.ibex,2)+" €/MWh");}
@@ -176,31 +176,19 @@ async function cycle(){
   }
 }
 /* Legacy numerical chart disabled: official TPP2 module is embedded directly. */
-const tpp2BlockData = [
-  {name:"I",key:"tpp2_unit_1",mw:null,max:185},
-  {name:"II",key:"tpp2_unit_2",mw:null,max:185},
-  {name:"III",key:"tpp2_unit_3",mw:null,max:185},
-  {name:"IV",key:"tpp2_unit_4",mw:null,max:185},
-  {name:"V",key:"tpp2_unit_5",mw:null,max:240},
-  {name:"VI",key:"tpp2_unit_6",mw:null,max:240},
-  {name:"VII",key:"tpp2_unit_7",mw:null,max:240},
-  {name:"VIII",key:"tpp2_unit_8",mw:null,max:240}
-];
+const tpp2BlockData = ["I","II","III","IV","V","VI","VII","VIII"].map((name,i)=>({name,key:"block"+(i+1)}));
 function renderTpp2Blocks(){
-  const chart=$("#tpp2Blocks"),total=$("#tpp2Total"),status=$("#tpp2DataStatus");
-  if(!chart||!total)return;
-  const values=state.values||{};
-  tpp2BlockData.forEach(b=>{const v=values[b.key];b.mw=Number.isFinite(Number(v))&&v!==null?Number(v):null;});
-  chart.innerHTML=tpp2BlockData.map(b=>{
-    const valid=Number.isFinite(b.mw);
-    const value=valid?Math.max(0,Math.min(b.mw,b.max)):0;
-    const pct=(value/b.max)*100;
-    const ticks=[0,25,50,75,100].map(t=>'<span class="tpp2-gridline" style="bottom:'+t+'%"></span>').join("");
-    return '<div class="tpp2-bar-col"><div class="tpp2-value">'+(valid?fmt(value,0):'—')+' <small>MW</small></div><div class="tpp2-track" role="img" aria-label="Блок '+b.name+': '+(valid?fmt(value,0):'няма данни')+' MW">'+ticks+(valid?'<div class="tpp2-bar" style="height:'+pct+'%"></div>':'')+'</div><div class="tpp2-block">БЛОК '+b.name+'</div><div class="tpp2-scale">0–'+b.max+' MW</div></div>';
-  }).join("");
-  const available=tpp2BlockData.filter(b=>Number.isFinite(b.mw));
-  total.textContent=available.length===8?fmt(available.reduce((s,b)=>s+b.mw,0),2)+" MW":"— MW";
-  if(status)status.textContent=available.length===8?"ОФИЦИАЛНИ СТОЙНОСТИ · 8/8 БЛОКА": "НЯМА ПОТВЪРДЕНИ ЧИСЛОВИ ДАННИ · "+available.length+"/8 БЛОКА";
+  const grid=$("#tpp2Blocks"),total=$("#tpp2Total"),status=$("#tpp2DataStatus"),updated=$("#tpp2Updated");
+  if(!grid||!total)return;
+  const data=state.tpp2||{};
+  const values=tpp2BlockData.map((b,i)=>({name:b.name,value:num(data["block"+(i+1)])}));
+  const valid=values.filter(x=>x.value!==null);
+  grid.innerHTML=values.map(x=>`<div class="tpp2-unit"><span>БЛОК ${x.name}</span><strong class="${x.value!==null&&x.value>0?"live":""}">${x.value===null?"— MW":fmt(x.value,1)+" MW"}</strong></div>`).join("");
+  const complete=data.complete===true||valid.length===8;
+  const sum=num(data.total_mw)??valid.reduce((acc,x)=>acc+(x.value||0),0);
+  total.textContent=(complete?"ОБЩО: ":"ОБЩО (ЧАСТИЧНО): ")+(valid.length?fmt(sum,1)+" MW":"— MW");
+  if(status)status.textContent=data.error?"● LAST VALID / ERROR":complete?"● LIVE":valid.length?"● PARTIAL":"● ИЗЧАКВАНЕ";
+  if(updated)updated.textContent=data.received_at?"Обновено: "+data.received_at:"—";
 }
 renderGauges();renderProduction();renderFlows();applyLanguage();
 function refreshOfficialTpp2Frame(){
@@ -210,8 +198,7 @@ function refreshOfficialTpp2Frame(){
   frame.src=url;
   if(label)label.textContent="ПОСЛЕДНО ПРЕЗАРЕЖДАНЕ: "+new Date().toLocaleTimeString("bg-BG",{hour12:false});
 }
-refreshOfficialTpp2Frame();
-setInterval(refreshOfficialTpp2Frame,60000);
+
 function tick(){$("#clock").textContent=new Date().toLocaleTimeString("bg-BG",{hour12:false});}tick();setInterval(tick,1000);
 document.querySelectorAll(".module").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".module").forEach(b=>b.classList.toggle("active",b===btn));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===btn.dataset.page));}));
 $("#languageBtn").addEventListener("click",()=>{currentLanguage=currentLanguage==="bg"?"en":"bg";applyLanguage();});
@@ -240,8 +227,7 @@ function renderThermalUnitBars(chartId,totalId,units){
   const measured=units.filter(unit=>Number.isFinite(unit.mw));
   total.textContent=measured.length?fmt(measured.reduce((sum,unit)=>sum+unit.mw,0),2)+" MW":"НЯМА ДАННИ";
 }
-renderThermalUnitBars("cg3Blocks","cg3Total",additionalThermalUnits.cg3);
-renderThermalUnitBars("bobovDolBlocks","bobovDolTotal",additionalThermalUnits.bobovDol);
+
 
 /* Weather forecast for Sofia and Dzhulyunitsa — Open-Meteo, no API key */
 const weatherPlaces=[
@@ -509,72 +495,64 @@ document.getElementById("news-refresh")?.addEventListener("click",refreshNews);
 refreshNews();setInterval(refreshNews,10*60*1000);
 
 
-/* Tuya Cloud sensor monitoring. Credentials remain server-side in Cloudflare Worker. */
+/* Tuya Cloud sensor monitoring — same three metrics as MIK_HUB.pyw */
 const TUYA_API_URL = window.MILCHO_HUB_TUYA_API_URL || "";
-let tuyaRefreshInFlight = false;
-const tuyaSensorConfig = [{key:"dzhulyunitsa"},{key:"malta"}];
-function tuyaParseReadings(items){
+let tuyaRefreshInFlight=false;
+function tuyaParseReadings(items,key){
   const values={temperature:null,humidity:null,battery:null};
   const rows=Array.isArray(items)?items:(Array.isArray(items?.result)?items.result:[]);
   for(const item of rows){
     if(!item||typeof item!=="object")continue;
-    const key=String(item.code||"").toLowerCase(),raw=item.value;
+    const code=String(item.code||"").toLowerCase(),raw=item.value;
     if(raw===undefined||raw===null)continue;
-    if(key.includes("temp")||key.includes("temperature")||["va_temperature","temp_current"].includes(key)){
-      let n=Number(raw);if(Number.isFinite(n)){if(Number.isInteger(n)&&Math.abs(n)>=10)n/=10;values.temperature=n;}
-    }else if(key.includes("humidity")||key.includes("hum")||["va_humidity","humidity_value"].includes(key)){
-      let n=Number(raw);if(Number.isFinite(n)){if(Number.isInteger(n)&&n>=100)n/=10;values.humidity=n;}
-    }else if(key.includes("battery")||["battery_state","va_battery"].includes(key)){values.battery=raw;}
+    try{
+      if(code.includes("temp")||code.includes("temperature")||["va_temperature","temp_current"].includes(code)){
+        let n=Number(raw);if(Number.isFinite(n)){if(Number.isInteger(n)&&Math.abs(n)>=10)n/=10;values.temperature=n;}
+      }else if(code.includes("humidity")||code.includes("hum")||["va_humidity","humidity_value"].includes(code)){
+        let n=Number(raw);if(Number.isFinite(n)){if(key==="dzhulyunitsa"&&Number.isInteger(n)&&n>=100)n/=10;values.humidity=n;}
+      }else if(code.includes("battery")||["battery_state","va_battery"].includes(code)){values.battery=raw;}
+    }catch(_){}
   }
   return values;
 }
 function tuyaSetText(id,value){const el=document.getElementById(id);if(el)el.textContent=value;}
-function tuyaSetState(key,state,label){const el=document.getElementById("tuya-status-"+key);if(el){el.className="device-state "+state;el.textContent=label;}}
-function tuyaRenderDevice(key,items,stamp){
-  const v=tuyaParseReadings(items);
-  tuyaSetText("tuya-temp-"+key,v.temperature===null?"—.-°C":v.temperature.toFixed(1)+"°C");
-  tuyaSetText("tuya-humidity-"+key,v.humidity===null?"—%":fmt(v.humidity,0)+"%");
-  tuyaSetText("tuya-battery-"+key,v.battery===null?"—":String(v.battery)+(Number.isFinite(Number(v.battery))?"%":""));
-  tuyaSetText("tuya-time-"+key,stamp||"—");
-  const valid=v.temperature!==null||v.humidity!==null||v.battery!==null;
-  tuyaSetState(key,valid?"online":"error",valid?"● ONLINE":"● NO DATA");
+function tuyaRenderDevice(key,items){
+  const v=tuyaParseReadings(items,key);
+  tuyaSetText("tuya-temp-"+key,v.temperature===null?"—":v.temperature.toFixed(1)+" °C");
+  tuyaSetText("tuya-humidity-"+key,v.humidity===null?"—":fmt(v.humidity,0)+" %");
+  tuyaSetText("tuya-battery-"+key,v.battery===null?"—":String(v.battery)+" %");
+  state.tuya[key]=v;
 }
 async function refreshTuyaDevices(){
   if(tuyaRefreshInFlight)return;
   tuyaRefreshInFlight=true;
-  const stamp=document.getElementById("tuya-updated");
-  const message=document.getElementById("tuya-connection-message");
-  const pill=document.getElementById("tuya-connection-state");
-  const setPill=(state,label)=>{if(pill){pill.className="connection-pill "+state; pill.textContent=label;}};
+  const stamp=document.getElementById("tuya-updated"),status=document.getElementById("devices-status");
+  const setStatus=(message,color)=>{if(status){status.textContent=message;status.style.color=color||"var(--muted)";}};
   try{
     if(!TUYA_API_URL){
-      tuyaSensorConfig.forEach(d=>tuyaSetState(d.key,"waiting","● WAITING"));
-      if(stamp)stamp.textContent=currentLanguage==="en"?"WORKER URL NOT SET":"ЛИПСВА АДРЕС НА WORKER";
-      if(message)message.textContent=currentLanguage==="en"?"Set window.MILCHO_HUB_TUYA_API_URL to the deployed Cloudflare Worker endpoint ending in /api/devices. Store Tuya credentials only as Worker secrets.":"Задай window.MILCHO_HUB_TUYA_API_URL към Cloudflare Worker адрес, завършващ с /api/devices. Tuya ключовете се пазят само като Worker secrets.";
-      setPill("waiting",currentLanguage==="en"?"NOT CONFIGURED":"НЕ Е КОНФИГУРИРАНО");
+      setStatus(currentLanguage==="en"?"Tuya: waiting for Cloudflare Worker configuration":"Tuya: изчаква конфигурация","#ff963d");
+      if(stamp)stamp.textContent=currentLanguage==="en"?"Worker URL not configured":"Адресът на Worker не е зададен";
       return;
     }
-    if(stamp)stamp.textContent=currentLanguage==="en"?"CONNECTING…":"СВЪРЗВАНЕ…";
+    setStatus(currentLanguage==="en"?"Connecting to Tuya…":"Свързване с Tuya…","#ff963d");
     const response=await fetch(TUYA_API_URL,{method:"GET",cache:"no-store"});
     const payload=await response.json();
     if(!response.ok||!payload.ok)throw new Error(payload.message||("HTTP "+response.status));
     const updated=new Date(payload.updated_at||Date.now()).toLocaleTimeString(currentLanguage==="en"?"en-GB":"bg-BG",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
-    for(const device of tuyaSensorConfig){
-      const rows=payload.devices?.[device.key];
-      if(Array.isArray(rows))tuyaRenderDevice(device.key,rows,updated);
-      else tuyaSetState(device.key,"error","● NO DATA");
-    }
-    if(stamp)stamp.textContent=(currentLanguage==="en"?"UPDATED ":"ОБНОВЕНО ")+updated;
-    if(message)message.textContent=currentLanguage==="en"?"Tuya Cloud responded successfully. Sensor readings are refreshed every 60 seconds.":"Tuya Cloud отговори успешно. Показанията на сензорите се обновяват на всеки 60 секунди.";
-    setPill("online",currentLanguage==="en"?"CONNECTED":"СВЪРЗАНО");
+    for(const key of ["dzhulyunitsa","malta"]){const rows=payload.devices?.[key];if(Array.isArray(rows))tuyaRenderDevice(key,rows);}
+    setStatus((currentLanguage==="en"?"Tuya connected · ":"Tuya свързан · ")+updated,"#28de8b");
+    if(stamp)stamp.textContent=(currentLanguage==="en"?"Last update: ":"Последно обновяване: ")+updated;
   }catch(error){
-    if(stamp)stamp.textContent=currentLanguage==="en"?"CONNECTION ERROR":"ГРЕШКА ВЪВ ВРЪЗКАТА";
-    if(message)message.textContent=(currentLanguage==="en"?"Tuya request failed: ":"Грешка при заявка към Tuya: ")+String(error.message||error);
-    setPill("error",currentLanguage==="en"?"CONNECTION ERROR":"ГРЕШКА");
-    tuyaSensorConfig.forEach(d=>tuyaSetState(d.key,"error","● LAST DATA / ERROR"));
+    setStatus((currentLanguage==="en"?"Tuya connection error: ":"Грешка във връзката с Tuya: ")+String(error.message||error),"#ff963d");
+    if(stamp)stamp.textContent=currentLanguage==="en"?"Last valid values retained":"Запазени са последните валидни показания";
     console.error("Tuya refresh failed:",error);
   }finally{tuyaRefreshInFlight=false;}
 }
 document.getElementById("tuya-refresh")?.addEventListener("click",refreshTuyaDevices);
+document.getElementById("tuya-settings")?.addEventListener("click",()=>{
+  alert(currentLanguage==="en"
+    ?"Configure TUYA_ACCESS_ID, TUYA_ACCESS_SECRET, TUYA_DEVICE_ID and TUYA_MALTA_DEVICE_ID as Cloudflare Worker secrets. Then set window.MILCHO_HUB_TUYA_API_URL in index.html to the Worker /api/devices endpoint."
+    :"Настрой TUYA_ACCESS_ID, TUYA_ACCESS_SECRET, TUYA_DEVICE_ID и TUYA_MALTA_DEVICE_ID като Cloudflare Worker secrets. След това задай window.MILCHO_HUB_TUYA_API_URL в index.html към Worker адреса /api/devices.");
+});
 document.querySelector('[data-page="devices"]')?.addEventListener("click",refreshTuyaDevices);
 setInterval(()=>{if(document.getElementById("devices")?.classList.contains("active"))refreshTuyaDevices();},60000);
