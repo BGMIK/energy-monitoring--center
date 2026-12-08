@@ -47,21 +47,21 @@ function gaugeSvg(g,v){
   const valid=v!==null&&v!==undefined&&Number.isFinite(Number(v));
   let ticks="";
   for(let i=0;i<=40;i++){
-    const a=(150+i*6)*Math.PI/180;
+    const a=(135+i*6.75)*Math.PI/180;
     const inner=r-(i%5===0?15:8);
     ticks+=`<line x1="${cx+Math.cos(a)*inner}" y1="${cy+Math.sin(a)*inner}" x2="${cx+Math.cos(a)*r}" y2="${cy+Math.sin(a)*r}" stroke="${i%5===0?"#263b43":"#71838a"}" stroke-width="${i%5===0?2.8:1.5}"/>`;
   }
   const last=g.marks.length-1;
   const labelIndexes=[0,Math.round(last*.25),Math.round(last*.5),Math.round(last*.75),last];
   const labels=[...new Set(labelIndexes)].map(i=>{
-    const a=(150+(i/last)*240)*Math.PI/180;
+    const a=(135+(i/last)*270)*Math.PI/180;
     const isZero=i===Math.round(last/2);
     return `<text x="${cx+Math.cos(a)*(isZero?43:49)}" y="${cy+Math.sin(a)*(isZero?43:49)+3}" text-anchor="middle" font-size="${isZero?13:12}" font-weight="900" fill="#263b43">${g.marks[i]}</text>`;
   }).join("");
   let needle="";
   if(valid){
     const ratio=Math.max(0,Math.min(1,(Number(v)-g.min)/(g.max-g.min)));
-    const a=(150+ratio*240)*Math.PI/180;
+    const a=(135+ratio*270)*Math.PI/180;
     const tipX=cx+Math.cos(a)*75,tipY=cy+Math.sin(a)*75;
     const tailX=cx-Math.cos(a)*7,tailY=cy-Math.sin(a)*7;
     needle=`<line x1="${tailX}" y1="${tailY}" x2="${tipX}" y2="${tipY}" stroke="#5b252a" stroke-width="3.2" stroke-linecap="round"/><line x1="${tailX}" y1="${tailY}" x2="${tipX}" y2="${tipY}" stroke="#e32636" stroke-width="1.8" stroke-linecap="round"/>`;
@@ -71,9 +71,11 @@ function gaugeSvg(g,v){
     ${ticks}${labels}${needle}
     <circle cx="100" cy="91" r="10" fill="#263b43" stroke="#eef2f3" stroke-width="2"/>
     <circle cx="100" cy="91" r="5" fill="#e32636"/>
+    <text x="100" y="134" text-anchor="middle" font-family="Consolas,monospace" font-size="12" font-weight="700" fill="#10191d">${valid?fmt(Number(v)):"—"}</text>
+    <text x="100" y="148" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="7" fill="#596a71">MW</text>
   </svg>`;
 }
-function renderGauges(data={}){$("#gauges").innerHTML=gaugeDefs.map(g=>{const v=data[g.key];return `<article class="gauge-card"><h3>${g.label}</h3>${gaugeSvg(g,v)}<div class="gauge-value">${v==null?"—":fmt(v)}</div><div class="gauge-unit">MW</div></article>`;}).join("");}
+function renderGauges(data={}){$("#gauges").innerHTML=gaugeDefs.map(g=>{const v=data[g.key];return `<article class="gauge-card"><h3>${g.label}</h3>${gaugeSvg(g,v)}</article>`;}).join("");}
 function renderProduction(data={}){$("#production").innerHTML=productionDefs.map(([label,key])=>{const v=data[key];return `<div class="production-row"><span>${label}</span><strong>${v==null?"—":fmt(v)+" MW"}</strong></div>`;}).join("");}
 function renderFlows(data={}){$("#flows").innerHTML=countries.map(([name,key])=>{const v=data[key],width=v==null?0:Math.min(50,Math.abs(v)/3000*50);return `<div class="flow-row"><span>${name}</span><div class="track"><i class="bar ${v>=0?"pos":"neg"}" style="width:${width}%"></i></div><b class="flow-value ${v>=0?"pos-text":"neg-text"}">${v==null?"—":(v>0?"+":"")+fmt(v)}</b></div>`;}).join("");}
 function num(v){if(typeof v==="number"&&Number.isFinite(v))return v;if(typeof v==="string"){const n=Number(v.replace(/\s/g,"").replace(",","."));if(Number.isFinite(n))return n;}return null;}
@@ -92,7 +94,7 @@ async function cycle(){
     const names=Object.keys(src);
     const ok=names.filter(k=>src[k]&&src[k].ok).length;
     for(const [name,item] of Object.entries(src)){if(!item.ok)errors.push(name+": "+(item.error||"source error"));}
-    state.tpp2=snapshot.tpp2||null;
+    state.tpp2=snapshot.tpp2||(src.tpp2&&!src.tpp2.ok?{error:src.tpp2.error}:null);
     const updated=Date.parse(snapshot.updated_at||"");
     if(Number.isFinite(updated))state.lastUpdated=updated;
     const age=updated?Math.max(0,(Date.now()-updated)/60000):Infinity;
@@ -187,7 +189,7 @@ function renderTpp2Blocks(){
   const complete=data.complete===true||valid.length===8;
   const sum=num(data.total_mw)??valid.reduce((acc,x)=>acc+(x.value||0),0);
   total.textContent=(complete?"ОБЩО: ":"ОБЩО (ЧАСТИЧНО): ")+(valid.length?fmt(sum,1)+" MW":"— MW");
-  if(status)status.textContent=data.error?"● LAST VALID / ERROR":complete?"● LIVE":valid.length?"● PARTIAL":"● ИЗЧАКВАНЕ";
+  if(status)status.textContent=data.error?(valid.length?"● LAST VALID / ERROR":"● NO DATA"):complete?"● LIVE":valid.length?"● PARTIAL":"● ИЗЧАКВАНЕ";
   if(updated)updated.textContent=data.received_at?"Обновено: "+data.received_at:"—";
 }
 renderGauges();renderProduction();renderFlows();applyLanguage();
