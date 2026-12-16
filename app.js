@@ -107,7 +107,7 @@ async function cycle(){
     const bessNet=bessHasComponents?(discharge??0)-(charge??0)-(pumps??0):(v.bess==null?null:-num(v.bess));
     state.values={
       load:num(v.load),
-      net:v.net==null?null:-num(v.net),
+      net:num(v.net)==null?null:-num(v.net),
       bess:bessNet,
       thermal:num(v.thermal),
       hydro:num(v.hydro),
