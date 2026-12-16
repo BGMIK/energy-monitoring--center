@@ -1480,7 +1480,7 @@ body{padding:0 8px 10px}
 .module.active{background:#126078;border-color:#3ccbe5;box-shadow:none;color:#fff}
 .module-icon{font-size:16px}
 main{padding-top:5px}
-.gauges{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin:0 0 5px}
+.gauges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:0 0 5px}
 .gauge-card{min-width:0;background:var(--panel);border:0;border-right:1px solid var(--line);padding:4px 2px 6px}
 .gauge-card h3{font-size:clamp(10px,.72vw,14px);margin:2px 0 0;white-space:normal;line-height:1.2}
 .gauge-svg{width:min(100%,205px);height:auto;max-height:190px;margin:0 auto}
