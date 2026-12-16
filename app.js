@@ -144,12 +144,27 @@ async function cycle(){
     document.querySelectorAll(".top-co2 b").forEach(el=>el.textContent=co2Price==null?"— €/t":fmt(co2Price,2)+" €/t");
 
     const cards=document.querySelectorAll(".npp .unit");
+    const nppSource=src.kozloduy;
+    const nppVerified=!!(nppSource&&nppSource.ok);
     for(const n of [5,6]){
-      const x=v["block"+n],card=cards[n===5?0:1];
-      if(card){card.querySelector("strong").textContent=x==null?"— MW":fmt(x)+" MW";card.querySelector("small").textContent=x==null?"СТАТУС НЕПОТВЪРДЕН":x>1?"В РАБОТА":"ИЗВЪН РАБОТА";}
+      const x=num(v["block"+n]),card=cards[n===5?0:1];
+      if(card){
+        card.querySelector("strong").textContent=x==null?"— MW":fmt(x)+" MW";
+        card.querySelector("small").textContent=x==null
+          ?(currentLanguage==="en"?"STATUS UNCONFIRMED":"СТАТУС НЕПОТВЪРДЕН")
+          :!nppVerified
+            ?(currentLanguage==="en"?"LAST VALUE · UNVERIFIED":"ПОСЛЕДНА СТОЙНОСТ · НЕПОТВЪРДЕНА")
+            :x>1
+              ?(currentLanguage==="en"?"IN SERVICE":"В РАБОТА")
+              :(currentLanguage==="en"?"OUT OF SERVICE":"ИЗВЪН РАБОТА");
+      }
     }
     const total=document.querySelector(".npp .total strong");
-    if(total)total.textContent=v.block5==null||v.block6==null?"— MW":fmt(v.block5+v.block6)+" MW";
+    if(total)total.textContent=v.block5==null||v.block6==null?"— MW":fmt(num(v.block5)+num(v.block6))+" MW";
+    const nppHeading=document.querySelector(".npp h2");
+    if(nppHeading)nppHeading.title=nppVerified
+      ?(nppSource.provider||"Official Kozloduy NPP source")
+      :(nppSource?.error||"Kozloduy NPP source not verified; retained values are historical/last-known.");
     const status=$(".online");
     let label="LIVE DATA",dot="#16d49a";
     if(ageMinutes>20){label="OFFLINE · СТАРИ ДАННИ";dot="#ff525d";}
