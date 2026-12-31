@@ -1570,3 +1570,64 @@ main{padding-top:5px}
 .devices-updated-note{font-size:8px;color:var(--muted);margin:4px 0}
 @media(max-width:1100px){.gauges{grid-template-columns:repeat(3,minmax(0,1fr))}.mik-dashboard{grid-template-columns:1fr 1.2fr}.mik-right-panel{grid-column:1/-1}.tpp2-unit-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:700px){body{padding:0 5px 8px}.topbar{height:auto;min-height:76px;flex-wrap:wrap;padding:10px 8px;gap:8px}.system-title{width:100%;font-size:14px}.meta{display:none}.market,.frequency{font-size:10px;margin-left:0}.topbar .spacer{display:none}#clock{margin-left:auto}.module-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:auto}.module{min-height:44px;font-size:9px}.gauges{grid-template-columns:repeat(2,minmax(0,1fr))}.mik-dashboard{display:flex;flex-direction:column}.production{order:1}.middle{order:2}.mik-right-panel{order:3}.mik-load-panel{height:235px}.devices-cards{grid-template-columns:1fr}.devices-actions{align-items:flex-start;flex-direction:column}.devices-action-buttons{width:100%}.devices-action-buttons button{flex:1}.tpp2-unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* V52 iPhone layout — preserve desktop SCADA hierarchy */
+@media(max-width:700px){
+  html,body{min-height:100%;overscroll-behavior-y:contain}
+  body{padding:0 7px calc(18px + env(safe-area-inset-bottom));max-width:none}
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    min-height:0;padding:9px 8px;gap:6px;
+    display:grid;grid-template-columns:1fr auto;
+    border-radius:0 0 9px 9px;
+    background:rgba(8,26,34,.97);backdrop-filter:blur(14px);
+  }
+  .topbar .system-title{width:auto;font-size:12px;line-height:1.25;white-space:normal}
+  .topbar .meta{display:block;font-size:8px;letter-spacing:.7px;grid-column:1}
+  .topbar .online{grid-column:2;grid-row:1;font-size:9px}
+  .topbar #clock{grid-column:2;grid-row:2;margin:0;text-align:right;font-size:10px}
+  .topbar .market,.topbar .frequency{font-size:9px;padding:4px 6px}
+  .topbar .market b,.topbar .frequency b{font-size:10px}
+  .topbar #fullscreenBtn{display:none}
+  .topbar #languageBtn{grid-column:2;grid-row:3;min-height:27px;padding:4px 7px;font-size:9px}
+  .module-nav{
+    position:sticky;top:94px;z-index:40;
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:5px;padding:7px 0;background:rgba(7,19,27,.97);
+    backdrop-filter:blur(12px)
+  }
+  .module{min-width:0;min-height:46px;padding:5px 2px;gap:3px;flex-direction:column}
+  .module-icon{font-size:17px}.module-label{font-size:8px;white-space:normal;text-align:center}
+  main{padding-top:7px}
+  .gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:9px}
+  .gauge-card{min-height:0;padding:8px 4px 9px;border-radius:8px}
+  .gauge-card h3{font-size:9px;white-space:normal;line-height:1.25;min-height:23px}
+  .gauge-svg{width:100%;max-width:185px;margin:0 auto}
+  .gauge-value{font-size:17px;margin-top:-3px}
+  .gauge-unit{font-size:9px}
+  .dashboard{display:flex;flex-direction:column;gap:9px}
+  .dashboard>.left-stack,.dashboard>.middle,.dashboard>.right{width:100%;min-width:0}
+  .left-stack{order:1}.middle{order:2}.right{order:3}
+  .production{min-height:0;height:auto}
+  .production-row{min-height:40px;padding:8px 9px;font-size:12px}
+  .production-row strong{font-size:12px}
+  .chart-panel{height:auto;min-height:0}
+  .chart-wrap svg{height:170px}
+  .flows{min-height:0;padding-bottom:8px}
+  .flow-row{grid-template-columns:82px minmax(50px,1fr) 48px;gap:6px;padding:9px 5px;font-size:10px}
+  .flow-value{font-size:10px}
+  .npp-gauge-slot{grid-column:auto;grid-row:auto}
+  .tpp2-frame{height:285px}
+  .weather-section{padding:11px}
+  .weather-cards{grid-template-columns:1fr}
+  .mountain-camera-grid,.camera-wall[data-camera-wall="city"],.camera-wall[data-camera-wall="mountain"],.camera-wall[data-camera-wall="sea"]{grid-template-columns:1fr}
+  .mountain-camera-view{min-height:190px}
+  .news-list[data-news="all"]{grid-template-columns:1fr}
+  .news-image-wrap{height:180px}
+  .placeholder{padding:12px}
+  footer{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+}
+@media(min-width:701px) and (max-width:1150px){
+  .gauges{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
